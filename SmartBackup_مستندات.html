@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<title>SmartBackup - مستندات</title>
+<style>
+@page { size: A4; margin: 20mm; }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: 'B Nazanin', 'Tahoma', sans-serif; color: #2D2D44; line-height: 1.8; background: #fff; direction: rtl; }
+.cover { page-break-after: always; display: flex; flex-direction: column; justify-content: center; align-items: center; min-height: 100vh; background: linear-gradient(135deg, #FDF2F8 0%, #EDE9FE 50%, #FCE7F3 100%); text-align: center; }
+.cover h1 { font-size: 48px; background: linear-gradient(135deg, #FF6B9D, #C084FC); -webkit-background-clip: text; -webkit-text-fill-color: transparent; margin-bottom: 10px; }
+.cover .subtitle { font-size: 18px; color: #7C3AED; margin-bottom: 30px; }
+.cover .version { font-size: 14px; color: #C4B5FD; }
+.cover .flower { font-size: 60px; margin-bottom: 20px; }
+.content { max-width: 800px; margin: 0 auto; padding: 40px; direction: rtl; }
+h1 { font-size: 28px; color: #4A1942; margin: 30px 0 15px; border-bottom: 3px solid #FF6B9D; padding-bottom: 8px; }
+h2 { font-size: 22px; color: #7C3AED; margin: 25px 0 12px; }
+h3 { font-size: 18px; color: #FF6B9D; margin: 20px 0 10px; }
+p { margin: 8px 0; color: #4A4A6A; }
+table { width: 100%; border-collapse: collapse; margin: 15px 0; font-size: 14px; direction: rtl; }
+th { background: linear-gradient(135deg, #FF6B9D, #C084FC); color: white; padding: 10px 14px; text-align: right; }
+td { padding: 8px 14px; border-bottom: 1px solid #F0F0F5; text-align: right; }
+tr:nth-child(even) { background: #FDF2F8; }
+.feature-card { background: #FDF2F8; border-radius: 12px; padding: 16px; margin: 10px 0; border-right: 4px solid #FF6B9D; border-left: none; }
+.feature-card h3 { margin: 0 0 6px; font-size: 16px; }
+.feature-card p { margin: 0; font-size: 13px; }
+.badge { display: inline-block; background: #FF6B9D; color: white; padding: 2px 10px; border-radius: 10px; font-size: 12px; font-weight: bold; }
+.badge.green { background: #22C55E; }
+.badge.purple { background: #C084FC; }
+.badge.orange { background: #FB923C; }
+code { background: #F5F3FF; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; font-size: 13px; color: #7C3AED; direction: ltr; display: inline-block; }
+pre { background: #FDF2F8; padding: 14px; border-radius: 8px; font-family: Consolas, monospace; font-size: 13px; overflow-x: auto; margin: 10px 0; direction: ltr; text-align: left; }
+.footer { text-align: center; margin-top: 40px; padding: 20px; color: #C4B5FD; font-size: 12px; border-top: 1px solid #F0F0F5; }
+.page-break { page-break-before: always; }
+ul, ol { padding-right: 20px; padding-left: 0; }
+li { margin: 4px 0; }
+</style>
+</head>
+<body>
+
+<!-- صفحه جلد -->
+<div class="cover">
+    <div class="flower">&#x273F;</div>
+    <h1>SmartBackup</h1>
+    <div class="subtitle">بازیابی هوشمند و خودکار</div>
+    <div class="subtitle" style="font-size:14px;">مستندات کامل</div>
+    <div class="version">نسخه ۱.۰.۰ | .NET Framework 4.7.2 | WPF + C#</div>
+    <div class="version" style="margin-top:20px;">ژوئن ۲۰۲۶</div>
+</div>
+
+<!-- فهرست مطالب -->
+<div class="content">
+<h1>فهرست مطالب</h1>
+<ol style="font-size:15px; line-height:2.2;">
+    <li>معرفی برنامه</li>
+    <li>نصب و راه‌اندازی</li>
+    <li>داشبورد</li>
+    <li>دسته‌بندی‌های پشتیبان‌گیری (۲۵+)</li>
+    <li>پشتیبان‌گیری جامع درایورها</li>
+    <li>ویژگی‌های پشتیبان سیستم</li>
+    <li>اطلاعات مشتری و تاریخچه</li>
+    <li>انواع پشتیبان‌گیری و زمان‌بندی</li>
+    <li>پیشرفت زنده و تأیید</li>
+    <li>بازیابی از پشتیبان</li>
+    <li>سرور آنلاین (SSH/SFTP)</li>
+    <li>پشتیبانی از زبان (انگلیسی/فارسی)</li>
+    <li>تنظیمات و پیکربندی</li>
+    <li>طراحی رابط کاربری (قالب Bloom)</li>
+    <li>معماری پروژه</li>
+</ol>
+
+<div class="page-break"></div>
+
+<!-- ۱. معرفی -->
+<h1>۱. معرفی برنامه</h1>
+<p>SmartBackup یک برنامه حرفه‌ای پشتیبان‌گیری دسکتاپ برای ویندوز است که قابلیت‌های جامع پشتیبان‌گیری و بازیابی را ارائه می‌دهد. این برنامه از بیش از ۲۵ دسته پشتیبان‌گیری، پشتیبان‌گیری جامع درایورها، پشتیبان‌گیری آنلاین از طریق SSH/SFTP و پشتیبانی دوزبانه (انگلیسی/فارسی با پشتیبانی RTL) پشتیبانی می‌کند.</p>
+
+<div class="feature-card">
+    <h3>قابلیت‌های کلیدی</h3>
+    <p>&#x2714; پشتیبان‌گیری پوشه‌های کاربر، درایورها، چاپگرها، وای‌فای، اطلاعات سیستم، فونت‌ها، برنامه‌ها، نشانک‌ها و رجیستری<br>
+    &#x2714; پشتیبان‌گیری جامع درایورها (۶ روش) برای نصب مجدد کامل ویندوز<br>
+    &#x2714; پشتیبان‌گیری آنلاین به سرور لینوکس از طریق SSH/SFTP<br>
+    &#x2714; ردیابی مشتری و دستگاه با تاریخچه<br>
+    &#x2714; تأیید پشتیبان و بررسی فضای دیسک<br>
+    &#x2714; پشتیبانی از زبان انگلیسی/فارسی با RTL<br>
+    &#x2714; قالب زیبای Bloom (صورتی/بنفش) با انیمیشن‌ها</p>
+</div>
+
+<!-- ۲. نصب -->
+<h1>۲. نصب و راه‌اندازی</h1>
+<h3>پیش‌نیازها</h3>
+<ul>
+    <li>ویندوز ۷/۸/۱۰/۱۱</li>
+    <li>.NET Framework 4.7.2</li>
+    <li>Visual Studio 2019/2022 (برای کامپایل)</li>
+</ul>
+<h3>کامپایل</h3>
+<ol>
+    <li>فایل <code>SmartBackup.csproj</code> را در Visual Studio باز کنید</li>
+    <li>پکیج‌های NuGet (SSH.NET) را بازیابی کنید</li>
+    <li>راه‌اندازی را بسازید (Ctrl+Shift+B)</li>
+    <li>با F5 اجرا کنید</li>
+</ol>
+
+<div class="page-break"></div>
+
+<!-- ۳. داشبورد -->
+<h1>۳. داشبورد</h1>
+<p>داشبورد نمای کلی از تمام فعالیت‌های پشتیبان‌گیری را ارائه می‌دهد:</p>
+<table>
+    <tr><th>ابزار</th><th>توضیحات</th></tr>
+    <tr><td>حجم کل پشتیبان</td><td>حجم ترکیبی تمام پشتیبان‌های پیکربندی شده</td></tr>
+    <tr><td>تعداد پشتیبان‌ها</td><td>تعداد شغل‌های پشتیبان‌گیری تکمیل شده</td></tr>
+    <tr><td>فایل‌های محافظت شده</td><td>تعداد کل فایل‌ها در تمام شغل‌ها</td></tr>
+    <tr><td>لیست شغل‌های پشتیبان</td><td> تمام شغل‌های پیکربندی شده با وضعیت</td></tr>
+    <tr><td>پشتیبانی بعدی</td><td>زمان اجرای پشتیبان‌گیری خودکار بعدی</td></tr>
+    <tr><td>نمای کلی ذخیره‌سازی</td><td>نشانگر بصری استفاده از فضا</td></tr>
+</table>
+
+<!-- ۴. دسته‌بندی‌ها -->
+<h1>۴. دسته‌بندی‌های پشتیبان‌گیری (۲۵+)</h1>
+<h2>پوشه‌های کاربر</h2>
+<table>
+    <tr><th>دسته‌بندی</th><th>مسر مبدا</th></tr>
+    <tr><td>اسناد</td><td>پوشه اسناد من</td></tr>
+    <tr><td>تصاویر</td><td>تصاویر من</td></tr>
+    <tr><td>موسیقی</td><td>موسیقی من</td></tr>
+    <tr><td>ویدیوها</td><td>ویدیوهای من</td></tr>
+    <tr><td>میز کار</td><td>فایل‌های میز کار</td></tr>
+    <tr><td>دانلودها</td><td>پوشه دانلودها</td></tr>
+    <tr><td>مخاطبین</td><td>مخاطبین ویندوز</td></tr>
+    <tr><td>مورد علاقه‌ها</td><td>مورد علاقه‌های IE/Explorer</td></tr>
+    <tr><td>بازی‌های ذخیره شده</td><td>داده‌های بازی‌های ذخیره شده</td></tr>
+    <tr><td>لینک‌ها</td><td>پوشه لینک‌ها</td></tr>
+    <tr><td>جستجوها</td><td>جستجوهای ذخیره شده</td></tr>
+    <tr><td>اسکرین‌شات‌ها</td><td>Pictures/Screenshots</td></tr>
+</table>
+
+<h2>سیستم و پیکربندی</h2>
+<table>
+    <tr><th>دسته‌بندی</th><th>چه چیزی پشتیبان می‌گیرد</th></tr>
+    <tr><td>درایورها</td><td>تمام درایورهای دستگاه (۶ روش)</td></tr>
+    <tr><td>چاپگرها</td><td>لیست چاپگرها، درایورها، تنظیمات رجیستری</td></tr>
+    <tr><td>پروفایل‌های وای‌فای</td><td>تمام پروفایل‌های وای‌فای و رمزهای عبور</td></tr>
+    <tr><td>اطلاعات سیستم</td><td>تنظیمات شبکه، اطلاعات دیسک، فایروال، متغیرهای محیطی</td></tr>
+    <tr><td>رجیستری</td><td>HKCU, HKLM\SOFTWARE, SYSTEM, SAM, SECURITY</td></tr>
+    <tr><td>فونت‌ها</td><td>فونت‌های سیستم + لیست فونت رجیستری</td></tr>
+    <tr><td>برنامه‌های نصب شده</td><td>لیست WMI، رجیستری PowerShell، برنامه‌های راه‌اندازی</td></tr>
+</table>
+
+<h2>پوشه‌های اضافی و داده‌ها</h2>
+<table>
+    <tr><th>دسته‌بندی</th><th>چه چیزی پشتیبان می‌گیرد</th></tr>
+    <tr><td>نشانک‌های مرورگر</td><td>نشانک‌های Chrome، Edge، Firefox</td></tr>
+    <tr><td>AppData</td><td>تنظیمات و پیکربندی برنامه‌ها</td></tr>
+    <tr><td>OneDrive</td><td>پوشه ابری OneDrive</td></tr>
+    <tr><td>قالب‌ها</td><td>قالب‌های ویندوز</td></tr>
+    <tr><td>منوی شروع</td><td>میانبرهای منوی شروع</td></tr>
+    <tr><td>راه‌اندازی</td><td>برنامه‌های راه‌اندازی</td></tr>
+</table>
+
+<div class="page-break"></div>
+
+<!-- ۵. پشتیبان درایورها -->
+<h1>۵. پشتیبان‌گیری جامع درایورها</h1>
+<p>SmartBackup از <strong>۶ روش</strong> برای اطمینان از ذخیره تمام درایورها استفاده می‌کند:</p>
+
+<table>
+    <tr><th>روش</th><th>دستور</th><th>هدف</th></tr>
+    <tr><td><span class="badge">۱</span> PnPUtil</td><td><code>pnputil /export-driver *</code></td><td>خروجی درایورهای امضا شده</td></tr>
+    <tr><td><span class="badge purple">۲</span> DISM</td><td><code>DISM /online /export-driver</code></td><td>خروجی درایورهای امضا نشده</td></tr>
+    <tr><td><span class="badge green">۳</span> FileRepository</td><td>کپی پوشه</td><td>پشتیبان کامل فروشگاه درایور</td></tr>
+    <tr><td><span class="badge orange">۴</span> فایل‌های INF</td><td>کپی از Windows\INF</td><td>فایل‌های نصب درایور</td></tr>
+    <tr><td><span class="badge">۵</span> System32\drivers</td><td>کپی فایل‌های .sys</td><td>فایل‌های باینری درایور</td></tr>
+    <tr><td><span class="badge purple">۶</span> رجیستری</td><td>خروجی کلیدهای کلاس</td><td>GPU، شبکه، USB و غیره</td></tr>
+</table>
+
+<h3>داده‌های اضافی درایور</h3>
+<ul>
+    <li><strong>setupapi.dev.log</strong> — تاریخچه نصب درایور</li>
+    <li><strong>جزئیات WMI درایور</strong> — نام دستگاه‌ها، نسخه‌ها، سازندگان</li>
+    <li><strong>کلاس‌های درایور</strong> — تمام دسته‌بندی‌های دستگاه</li>
+    <li><strong>RESTORE_DRIVERS.bat</strong> — اسکریپت بازیابی خودکار</li>
+</ul>
+
+<h3>دستورات بازیابی</h3>
+<pre>گزینه ۱: pnputil /add-driver "*.inf" /subdirs /install
+گزینه ۲: DISM /Online /Add-Driver /Driver:"مسیر" /Recurse
+گزینه ۳: کپی FileRepository به C:\Windows\System32\DriverStore\FileRepository</pre>
+
+<!-- ۶. پشتیبان سیستم -->
+<h1>۶. ویژگی‌های پشتیبان سیستم</h1>
+
+<h2>پروفایل‌های وای‌فای</h2>
+<p>خروجی تمام پروفایل‌های وای‌فای شامل رمزهای عبور با استفاده از <code>netsh wlan export profile</code>.</p>
+
+<h2>اطلاعات سیستم</h2>
+<ul>
+    <li>اطلاعات سیستم (<code>systeminfo.exe</code>)</li>
+    <li>تنظیمات شبکه (<code>ipconfig /all</code>)</li>
+    <li>جدول مسیریابی (<code>route print</code>)</li>
+    <li>نام میزبان (<code>hostname.exe</code>)</li>
+    <li>قوانین فایروال (<code>netsh advfirewall export</code>)</li>
+    <li>متغیرهای محیطی (ماشین + کاربر)</li>
+    <li>اطلاعات دیسک (<code>wmic logicaldisk</code>)</li>
+    <li>ماژول‌های PowerShell</li>
+</ul>
+
+<h2>برنامه‌های نصب شده</h2>
+<ul>
+    <li>لیست محصولات WMI (<code>wmic product</code>)</li>
+    <li>لیست رجیستری حذف (PowerShell)</li>
+    <li>خروجی رجیستری</li>
+    <li>برنامه‌های راه‌اندازی (<code>Win32_StartupCommand</code>)</li>
+</ul>
+
+<div class="page-break"></div>
+
+<!-- ۷. اطلاعات مشتری -->
+<h1>۷. اطلاعات مشتری و تاریخچه</h1>
+
+<h2>پنجره اطلاعات مشتری</h2>
+<p>قبل از هر پشتیبان‌گیری، یک پنجره باز شده و درخواست اطلاعات زیر را می‌دهد:</p>
+<ul>
+    <li><strong>نام مشتری</strong> — با آیکون شخص</li>
+    <li><strong>نام لپ‌تاپ/دستگاه</strong> — با آیکون لپ‌تاپ</li>
+</ul>
+
+<h2>نام‌گذاری پوشه پشتیبان</h2>
+<pre>قالب: نام مشتری_نام لپ‌تاپ_زمان
+مثال: JohnDell_XPS_15_20260616_0130</pre>
+
+<h2>ذخیره‌سازی تاریخچه</h2>
+<p>به صورت JSON در <code>%LocalAppData%\SmartBackup\history.json</code> ذخیره می‌شود</p>
+<table>
+    <tr><th>فیلد</th><th>توضیحات</th></tr>
+    <tr><td>نام مشتری</td><td>نام از پنجره اطلاعات</td></tr>
+    <tr><td>نام لپ‌تاپ</td><td>دستگاه از پنجره اطلاعات</td></tr>
+    <tr><td>تاریخ پشتیبان</td><td>زمان ایجاد پشتیبان</td></tr>
+    <tr><td>فایل‌های کپی شده</td><td>تعداد فایل‌ها</td></tr>
+    <tr><td>حجم</td><td>حجم کل پشتیبان</td></tr>
+    <tr><td>مدت زمان</td><td>مدت اجرا</td></tr>
+    <tr><td>وضعیت</td><td>تکمیل شده/ناموفق/لغو شده</td></tr>
+    <tr><td>نوع پشتیبان</td><td>کامل/افزایشی/تفاوتی/آینه</td></tr>
+</table>
+
+<!-- ۸. انواع پشتیبان -->
+<h1>۸. انواع پشتیبان‌گیری و زمان‌بندی</h1>
+
+<h2>انواع پشتیبان‌گیری</h2>
+<table>
+    <tr><th>نوع</th><th>توضیحات</th></tr>
+    <tr><td><span class="badge">کامل</span></td><td>کپی کامل تمام فایل‌های انتخاب شده</td></tr>
+    <tr><td><span class="badge purple">افزایشی</span></td><td>فقط فایل‌های تغییر یافته از آخرین پشتیبان</td></tr>
+    <tr><td><span class="badge orange">تفاوتی</span></td><td>فایل‌های تغییر یافته از آخرین پشتیبان کامل</td></tr>
+    <tr><td><span class="badge green">آینه</span></td><td>کپی دقیق (فایل‌های موجود در منبع را حذف می‌کند)</td></tr>
+</table>
+
+<h2>زمان‌بندی</h2>
+<table>
+    <tr><th>زمان‌بندی</th><th>توضیحات</th></tr>
+    <tr><td>دستی</td><td>فقط با کلیک Start اجرا می‌شود</td></tr>
+    <tr><td>روزانه</td><td>روزی یک بار در زمان تعیین شده</td></tr>
+    <tr><td>هفتگی</td><td>هفته‌ای یک بار</td></tr>
+    <tr><td>ماهانه</td><td>ماهی یک بار</td></tr>
+</table>
+
+<div class="page-break"></div>
+
+<!-- ۹. پیشرفت و تأیید -->
+<h1>۹. پیشرفت زنده و تأیید</h1>
+
+<h2>صفحه پیشرفت تمام صفحه</h2>
+<ul>
+    <li><strong>درصد بزرگ</strong> — نمایش ۵۶ پیکسلی مرکزی</li>
+    <li><strong>نام دسته</strong> — دسته پشتیبان فعلی</li>
+    <li><strong>فایل فعلی</strong> — فایل دقیق در حال کپی</li>
+    <li><strong>تعداد فایل</strong> — ۱,۲۴۷ / ۳,۸۹۲ فایل</li>
+    <li><strong>سرعت</strong> — ۱۲.۴ مگابایت بر ثانیه</li>
+    <li><strong>زمان باقیمانده</strong> — ۱ دقیقه ۴۲ ثانیه</li>
+    <li><strong>زمان سپری شده</strong> — ۲ دقیقه ۱۵ ثانیه</li>
+    <li><strong>نوار پیشرفت متحرک</strong> — ۵۰۰ پیکسل با گرادیان</li>
+    <li><strong>گزارش فعالیت</strong> — هر فایل در حال پردازش</li>
+</ul>
+
+<h2>تأیید پشتیبان</h2>
+<p>پس از تکمیل پشتیبان، SmartBackup به صورت خودکار بررسی می‌کند:</p>
+<ul>
+    <li>تمام فایل‌ها وجود داشته و خوانا باشند</li>
+    <li>فایل خالی وجود نداشته باشد (به جز لاگ‌ها)</li>
+    <li>گزارش پشتیبان حاوی خطا نباشد</li>
+    <li>وضعیت تأیید در خلاصه تکمیل نمایش داده شود</li>
+</ul>
+
+<h2>بررسی فضای دیسک</h2>
+<p>قبل از شروع پشتیبان، بررسی می‌کند آیا فضای آزاد کافی وجود دارد (۱۱۰٪ حجم تخمینی). اگر فضا کافی نباشد، پشتیبان لغو شده و پیام خطای واضحی نمایش داده می‌شود.</p>
+
+<!-- ۱۰. بازیابی -->
+<h1>۱۰. بازیابی از پشتیبان</h1>
+<ol>
+    <li>به صفحه <strong>بازیابی</strong> بروید</li>
+    <li>روی <strong>"برای مرور پوشه پشتیبان کلیک کنید"</strong> کلیک کنید</li>
+    <li>پوشه پشتیبان مورد نظر برای بازیابی را انتخاب کنید</li>
+    <li><strong>"بازیابی به"</strong> مقصد را انتخاب کنید</li>
+    <li>گزینه‌ها را انتخاب کنید (جایگزینی، حفظ ساختار، تأیید)</li>
+    <li>روی <strong>"اکنون بازیابی کن"</strong> کلیک کنید</li>
+</ol>
+
+<div class="page-break"></div>
+
+<!-- ۱۱. سرور آنلاین -->
+<h1>۱۱. سرور آنلاین (SSH/SFTP)</h1>
+
+<h2>راه‌اندازی</h2>
+<ol>
+    <li>به صفحه <strong>سرور آنلاین</strong> بروید</li>
+    <li>آدرس IP/نام میزبان سرور را وارد کنید</li>
+    <li>پورت را وارد کنید (پیش‌فرض: ۲۲)</li>
+    <li>نام کاربری و رمز عبور را وارد کنید</li>
+    <li>روی <strong>"اتصال به سرور"</strong> کلیک کنید</li>
+</ol>
+
+<h2>آپلود پشتیبان</h2>
+<ol>
+    <li>نام مشتری و نام دستگاه را وارد کنید</li>
+    <li>پوشه پشتیبان برای آپلود را انتخاب کنید</li>
+    <li>روی <strong>"فشرده‌سازی و آپلود به سرور"</strong> کلیک کنید</li>
+    <li>پشتیبان فشرده شده و به <code>~/SmartBackups/</code> آپلود می‌شود</li>
+</ol>
+
+<h2>مدیریت سرور</h2>
+<ul>
+    <li><strong>مشاهده پشتیبان‌ها</strong> — لیست تمام پشتیبان‌ها روی سرور</li>
+    <li><strong>حذف پشتیبان‌ها</strong> — حذف پشتیبان‌های قدیمی</li>
+    <li><strong>اطلاعات سرور</strong> — نام میزبان، سیستم عامل، کرنل، دیسک، زمان کار</li>
+</ul>
+
+<h2>فرآیند پاک کردن و بازیابی</h2>
+<ol>
+    <li>پشتیبان محلی ایجاد کنید</li>
+    <li>سرور آنلاین → اتصال → آپلود</li>
+    <li>دیسک را پاک کنید / ویندوز جدید نصب کنید</li>
+    <li>SmartBackup را نصب کنید → سرور آنلاین → اتصال</li>
+    <li>پشتیبان‌ها را ببینید → دانلود و بازیابی کنید</li>
+</ol>
+
+<!-- ۱۲. زبان -->
+<h1>۱۲. پشتیبانی از زبان</h1>
+
+<h2>تغییر زبان</h2>
+<p>روی دکمه <strong>EN/FA</strong> در نوار عنوان کلیک کنید تا بین انگلیسی و فارسی جابجا شوید.</p>
+
+<h2>ویژگی‌ها</h2>
+<ul>
+    <li><strong>بیش از ۲۰۰ ترجمه</strong> برای تمام عناصر رابط کاربری</li>
+    <li><strong>چیدمان RTL</strong> — کل برنامه برای فارسی از راست به چپ تغییر می‌کند</li>
+    <li><strong>ذخیره‌سازی</strong> — انتخاب زبان روی دیسک ذخیره می‌شود</li>
+    <li><strong>ترجمه ناوبری</strong> — تمام آیتم‌های منو به‌روز می‌شوند</li>
+    <li><strong>ترجمه عناوین</strong> — سرصفحه‌ها و زیرنویس‌ها به‌روز می‌شوند</li>
+</ul>
+
+<h2>ترجمه‌های نمونه</h2>
+<table>
+    <tr><th>انگلیسی</th><th>فارسی</th></tr>
+    <tr><td>Dashboard</td><td>داشبورد</td></tr>
+    <tr><td>Backups</td><td>بازیابی</td></tr>
+    <tr><td>Restore</td><td>بازیابی</td></tr>
+    <tr><td>History</td><td>تاریخچه</td></tr>
+    <tr><td>Settings</td><td>تنظیمات</td></tr>
+    <tr><td>Online Server</td><td>سرور آنلاین</td></tr>
+    <tr><td>About</td><td>درباره</td></tr>
+    <tr><td>Documents</td><td>اسناد</td></tr>
+    <tr><td>Pictures</td><td>تصاویر</td></tr>
+    <tr><td>Drivers</td><td>درایورها</td></tr>
+    <tr><td>Start Smart Backup</td><td>شروع بازیابی هوشمند</td></tr>
+    <tr><td>Completed</td><td>تکمیل شده</td></tr>
+</table>
+
+<div class="page-break"></div>
+
+<!-- ۱۳. تنظیمات -->
+<h1>۱۳. تنظیمات و پیکربندی</h1>
+
+<table>
+    <tr><th>تنظیم</th><th>توضیحات</th><th>پیش‌فرض</th></tr>
+    <tr><td>مکان پشتیبان پیش‌فرض</td><td>بهترین درایو را به صورت خودکار شناسایی می‌کند</td><td>E:\SmartBackups</td></tr>
+    <tr><td>اعلان‌ها</td><td>اطلاع‌رسانی هنگام تکمیل پشتیبان</td><td>فعال</td></tr>
+    <tr><td>شروع با ویندوز</td><td>اجرا هنگام راه‌اندازی</td><td>غیرفعال</td></tr>
+    <tr><td>کمینه شدن به سینی</td><td>ادامه اجرا در پس‌زمینه</td><td>فعال</td></tr>
+    <tr><td>فشرده‌سازی</td><td>کاهش حجم پشتیبان</td><td>فعال</td></tr>
+    <tr><td>نگهداری لاگ</td><td>نگهداری تاریخچه پشتیبان</td><td>۳۰ روز</td></tr>
+</table>
+
+<h2>تشخیص خودکار درایو</h2>
+<p>به صورت خودکار درایوی با بیشترین فضای آزاد را شناسایی می‌کند (به جز C:\). اگر درایو دیگری وجود نداشته باشد، به پروفایل کاربر بازمی‌گردد.</p>
+
+<h2>اطلاعات دیسک</h2>
+<p>تمام درایوها را با نوارهای استفاده نمایش می‌دهد (سبز کمتر از ۷۰٪، زرد کمتر از ۹۰٪، قرمز بیشتر از ۹۰٪).</p>
+
+<!-- ۱۴. طراحی -->
+<h1>۱۴. طراحی رابط کاربری (قالب Bloom)</h1>
+
+<h2>پالت رنگ</h2>
+<table>
+    <tr><th>رنگ</th><th>کد</th><th>کاربرد</th></tr>
+    <tr><td style="background:#FF6B9D;color:white;padding:4px 8px;">صورتی</td><td>#FF6B9D</td><td>لهجه اصلی</td></tr>
+    <tr><td style="background:#C084FC;color:white;padding:4px 8px;">بنفش</td><td>#C084FC</td><td>لهجه ثانویه</td></tr>
+    <tr><td style="background:#FB7185;color:white;padding:4px 8px;">رز</td><td>#FB7185</td><td>برجسته‌ها</td></tr>
+    <tr><td style="background:#4A1942;color:white;padding:4px 8px;">تیره</td><td>#4A1942</td><td>متن تیره</td></tr>
+    <tr><td style="background:#FDF2F8;padding:4px 8px;">روشن</td><td>#FDF2F8</td><td>پس‌زمینه</td></tr>
+</table>
+
+<h2>عناصر طراحی</h2>
+<ul>
+    <li><strong>گوشه‌های گرد</strong> — ۱۸-۲۴ پیکسل روی تمام کارت‌ها</li>
+    <li><strong>سایه‌های نرم</strong> — سایه‌های افتی با رنگ صورتی</li>
+    <li><strong>دکمه‌های گرادیانی</strong> — گرادیان صورتی به بنفش</li>
+    <li><strong>نماد گل</strong> — &#x273F; در تمام برنامه</li>
+    <li><strong>انیمیشن‌های نرم</strong> — محو شدن، پرش، انتقال صفحه</li>
+</ul>
+
+<h2>انیمیشن‌ها</h2>
+<ul>
+    <li><strong>محو شدن پنجره</strong> — ۶۰۰ میلی‌ثانیه هنگام راه‌اندازی</li>
+    <li><strong>انتقال صفحه</strong> — ۳۰۰ میلی‌ثانیه بین نماها</li>
+    <li><strong>پرش پیشرفت</strong> — افکت پرش در ۱۰۰٪</li>
+    <li><strong>انیمیشن تکمیل</strong> -محو شدن برای پنل تکمیل</li>
+</ul>
+
+<div class="page-break"></div>
+
+<!-- ۱۵. معماری -->
+<h1>۱۵. معماری پروژه</h1>
+
+<h2>ساختار فایل‌ها</h2>
+<pre>
+E:\codes\BackupApp\
+├── SmartBackup.csproj
+├── App.xaml / App.xaml.cs
+├── Models/
+│   ├── BackupJob.cs          (مدل دسته‌بندی و شغل)
+│   ├── BackupHistory.cs      (مدل تاریخچه)
+│   └── AppSettings.cs        (مدل تنظیمات)
+├── Services/
+│   ├── BackupService.cs       (موتور اصلی پشتیبان)
+│   ├── BackupProgress.cs      (ردیابی پیشرفت با ETA)
+│   ├── BackupVerifier.cs      (تأیید + بررسی دیسک)
+│   ├── DriveHelper.cs         (تشخیص خودکار بهترین درایو)
+│   ├── SshService.cs          (SSH/SFTP برای سرور آنلاین)
+│   ├── HistoryService.cs      (ذخیره‌سازی JSON تاریخچه)
+│   ├── LanguageService.cs     (ترجمه‌های انگلیسی/فارسی)
+│   └── SchedulerService.cs    (زمان‌بندی خودکار)
+├── ViewModels/
+│   ├── BaseViewModel.cs       (کلاس پایه MVVM)
+│   ├── MainViewModel.cs       (ناوبری اصلی و داده‌ها)
+│   └── DashboardViewModel.cs  (آمار داشبورد)
+├── Views/
+│   ├── MainWindow.xaml/.cs    (پنجره اصلی + نوار کناری)
+│   ├── DashboardView.xaml/.cs (آمار + لیست شغل‌ها)
+│   ├── BackupView.xaml/.cs    (انتخاب دسته + پیکربندی)
+│   ├── BackupProgressView.xaml/.cs (پیشرفت تمام صفحه)
+│   ├── RestoreView.xaml/.cs   (بازیابی از پشتیبان)
+│   ├── HistoryView.xaml/.cs   (تاریخچه پشتیبان)
+│   ├── SettingsView.xaml/.cs  (تنظیمات برنامه)
+│   ├── OnlineServerView.xaml/.cs (ویژگی‌های سرور SSH)
+│   ├── AboutView.xaml/.cs     (صفحه درباره)
+│   └── CustomerInfoDialog.xaml/.cs (پنجره اطلاعات مشتری)
+├── Converters/
+│   └── BoolToVisibilityConverter.cs
+├── Resources/
+│   └── Styles.xaml            (قالب Bloom)
+└── packages/
+    └── SSH.NET/               (کتابخانه SSH.NET)
+</pre>
+
+<h2>فناوری‌ها</h2>
+<table>
+    <tr><th>فناوری</th><th>نسخه</th><th>کاربرد</th></tr>
+    <tr><td>.NET Framework</td><td>4.7.2</td><td> Runtime</td></tr>
+    <tr><td>WPF</td><td>-</td><td>چارچوب رابط کاربری</td></tr>
+    <tr><td>C#</td><td>7.3</td><td>زبان برنامه‌نویسی</td></tr>
+    <tr><td>SSH.NET</td><td>2024.1.0</td><td>SSH/SFTP برای پشتیبان آنلاین</td></tr>
+    <tr><td>XAML</td><td>-</td><td>نشانه‌گذاری رابط کاربری</td></tr>
+</table>
+
+<div class="footer">
+    &#x273F; SmartBackup نسخه ۱.۰.۰ — بازیابی هوشمند و خودکار<br>
+    مستندات ژوئن ۲۰۲۶
+</div>
+
+</div>
+</body>
+</html>

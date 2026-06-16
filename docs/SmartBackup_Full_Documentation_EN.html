@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>SmartBackup - Complete Documentation</title>
+<style>
+@page{size:A4;margin:18mm}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Segoe UI',Tahoma,sans-serif;color:#2D2D44;line-height:1.7;background:#fff}
+.cover{page-break-after:always;display:flex;flex-direction:column;justify-content:center;align-items:center;min-height:100vh;background:linear-gradient(135deg,#FDF2F8,#EDE9FE 50%,#FCE7F3);text-align:center;padding:40px}
+.cover h1{font-size:52px;background:linear-gradient(135deg,#FF6B9D,#C084FC);-webkit-background-clip:text;-webkit-text-fill-color:transparent;margin-bottom:8px}
+.cover .sub{font-size:20px;color:#7C3AED;margin-bottom:30px}
+.cover .ver{font-size:14px;color:#C4B5FD}
+.cover .flower{font-size:70px;margin-bottom:20px}
+.cover .line{width:200px;height:3px;background:linear-gradient(90deg,#FF6B9D,#C084FC);border-radius:2px;margin:20px auto}
+.content{max-width:820px;margin:0 auto;padding:30px 40px}
+h1{font-size:30px;color:#4A1942;margin:35px 0 15px;padding-bottom:8px;border-bottom:3px solid #FF6B9D}
+h2{font-size:24px;color:#7C3AED;margin:28px 0 12px}
+h3{font-size:18px;color:#FF6B9D;margin:20px 0 10px}
+p{margin:8px 0;color:#4A4A6A;font-size:14px}
+table{width:100%;border-collapse:collapse;margin:15px 0;font-size:13px}
+th{background:linear-gradient(135deg,#FF6B9D,#C084FC);color:#fff;padding:10px 14px;text-align:left}
+td{padding:8px 14px;border-bottom:1px solid #F0F0F5}
+tr:nth-child(even){background:#FDF2F8}
+.card{background:#FDF2F8;border-radius:14px;padding:18px;margin:12px 0;border-left:4px solid #FF6B9D}
+.card h3{margin:0 0 6px;font-size:16px}
+.card p{margin:0;font-size:13px}
+.badge{display:inline-block;background:#FF6B9D;color:#fff;padding:2px 10px;border-radius:10px;font-size:11px;font-weight:bold}
+.badge.g{background:#22C55E}.badge.p{background:#C084FC}.badge.o{background:#FB923C}
+code{background:#F5F3FF;padding:2px 6px;border-radius:4px;font-family:Consolas,monospace;font-size:12px;color:#7C3AED}
+pre{background:#FDF2F8;padding:14px;border-radius:8px;font-family:Consolas,monospace;font-size:12px;overflow-x:auto;margin:10px 0}
+.footer{text-align:center;margin-top:40px;padding:20px;color:#C4B5FD;font-size:11px;border-top:1px solid #F0F0F5}
+.page{page-break-before:always}
+.flex{display:flex;gap:20px}
+.flex>div{flex:1}
+.icon{font-size:20px;margin-right:8px}
+.section{page-break-inside:avoid}
+ul,ol{padding-right:20px;padding-left:0}li{margin:3px 0;font-size:13px}
+</style>
+</head>
+<body>
+
+<!-- COVER -->
+<div class="cover">
+<div class="flower">&#x273F;</div>
+<h1>SmartBackup</h1>
+<div class="sub">Smart &amp; Automatic Backup Recovery</div>
+<div class="line"></div>
+<div class="sub" style="font-size:16px;color:#C084FC">Complete Project Documentation</div>
+<div class="ver">Version 1.0.0 | .NET Framework 4.7.2 | WPF + C# 7.3</div>
+<div class="ver" style="margin-top:15px">Developer: Ali Dehshiri Pariz</div>
+<div class="ver">College Student | Desktop App Developer | Graphic Designer</div>
+<div class="ver" style="margin-top:20px">June 2026</div>
+</div>
+
+<!-- TOC -->
+<div class="content">
+<h1>Table of Contents</h1>
+<ol style="font-size:15px;line-height:2.2">
+<li>Project Overview &amp; Vision</li>
+<li>Technical Architecture</li>
+<li>UI/UX Design System</li>
+<li>C# Backend &amp; Services</li>
+<li>Backup Engine</li>
+<li>Driver Backup System</li>
+<li>Online Server Integration</li>
+<li>Language &amp; Localization</li>
+<li>Features Complete List</li>
+<li>API Reference</li>
+<li>Installation &amp; Deployment</li>
+<li>Changelog</li>
+</ol>
+
+<!-- 1. OVERVIEW -->
+<div class="page"></div>
+<h1>1. Project Overview &amp; Vision</h1>
+<h2>What is SmartBackup?</h2>
+<p>SmartBackup is a professional desktop backup application for Windows that provides comprehensive backup and recovery capabilities. It is designed to be the ultimate backup solution for technicians, IT professionals, and everyday users.</p>
+
+<div class="card">
+<h3>Core Vision</h3>
+<p>One-click complete system backup that captures everything — files, drivers, system settings, browser data, and Windows activation — so you can wipe your disk and restore everything from a single backup.</p>
+</div>
+
+<h2>Key Statistics</h2>
+<table>
+<tr><th>Metric</th><th>Value</th></tr>
+<tr><td>Total Backup Categories</td><td>25+</td></tr>
+<tr><td>Driver Backup Methods</td><td>6</td></tr>
+<tr><td>Supported Browsers</td><td>Chrome, Edge, Firefox</td></tr>
+<tr><td>Languages</td><td>English, Farsi (RTL)</td></tr>
+<tr><td>Source Files</td><td>29 C# + 15 XAML</td></tr>
+<tr><td>Total Lines of Code</td><td>5,000+</td></tr>
+<tr><td>UI Animations</td><td>5+</td></tr>
+<tr><td>Translation Keys</td><td>200+</td></tr>
+</table>
+
+<h2>Target Users</h2>
+<ul>
+<li><strong>IT Technicians</strong> — Backup client PCs before maintenance</li>
+<li><strong>System Administrators</strong> — Deploy standardized backups</li>
+<li><strong>Home Users</strong> — Protect personal data before Windows reinstall</li>
+<li><strong>Computer Repair Shops</strong> — Customer tracking with names</li>
+</ul>
+
+<!-- 2. ARCHITECTURE -->
+<div class="page"></div>
+<h1>2. Technical Architecture</h1>
+<h2>Project Structure</h2>
+<pre>
+SmartBackup/
+├── Models/          → Data structures
+├── Services/        → Business logic (10 services)
+├── ViewModels/      → MVVM pattern
+├── Views/           → 10 XAML views
+├── Converters/      → Value converters
+└── Resources/       → Bloom theme styles
+</pre>
+
+<h2>Design Patterns</h2>
+<div class="flex">
+<div class="card">
+<h3>MVVM</h3>
+<p>Model-View-ViewModel pattern separates UI from business logic. Views bind to ViewModels which expose data and commands.</p>
+</div>
+<div class="card">
+<h3>Service Layer</h3>
+<p>All backup, SSH, history, and language operations are encapsulated in service classes with clean interfaces.</p>
+</div>
+</div>
+
+<h2>Data Flow</h2>
+<pre>
+User → CustomerInfoDialog → BackupProgressView → BackupService
+                                                        ↓
+                                            ┌───────────┼───────────┐
+                                            ↓           ↓           ↓
+                                        Files      Drivers    Browser
+                                        Copy       Export     Passwords
+                                            ↓           ↓           ↓
+                                            └───────────┼───────────┘
+                                                        ↓
+                                            BackupVerifier → HistoryService
+                                                        ↓
+                                            Auto-open backup folder
+</pre>
+
+<h2>Technology Stack</h2>
+<table>
+<tr><th>Technology</th><th>Version</th><th>Purpose</th></tr>
+<tr><td>.NET Framework</td><td>4.7.2</td><td>Runtime</td></tr>
+<tr><td>WPF</td><td>-</td><td>UI Framework</td></tr>
+<tr><td>C#</td><td>7.3</td><td>Programming Language</td></tr>
+<tr><td>SSH.NET</td><td>2024.1.0</td><td>SSH/SFTP</td></tr>
+<tr><td>XAML</td><td>-</td><td>UI Markup</td></tr>
+</table>
+
+<!-- 3. UI/UX -->
+<div class="page"></div>
+<h1>3. UI/UX Design System</h1>
+<h2>Bloom Theme</h2>
+<p>A custom pink/purple gradient theme designed for a modern, feminine, and professional look.</p>
+
+<h2>Color Palette</h2>
+<table>
+<tr><th>Color</th><th>Hex</th><th>Usage</th></tr>
+<tr><td style="background:#FF6B9D;color:#fff;padding:4px 8px">Primary Pink</td><td>#FF6B9D</td><td>Primary accent, buttons, active states</td></tr>
+<tr><td style="background:#C084FC;color:#fff;padding:4px 8px">Secondary Purple</td><td>#C084FC</td><td>Secondary accent, icons, links</td></tr>
+<tr><td style="background:#FB7185;color:#fff;padding:4px 8px">Rose</td><td>#FB7185</td><td>Highlights, badges, warnings</td></tr>
+<tr><td style="background:#4A1942;color:#fff;padding:4px 8px">Dark</td><td>#4A1942</td><td>Primary text</td></tr>
+<tr><td style="background:#7C3AED;color:#fff;padding:4px 8px">Medium</td><td>#7C3AED</td><td>Secondary text</td></tr>
+<tr><td style="background:#C4B5FD;color:#fff;padding:4px 8px">Light</td><td>#C4B5FD</td><td>Subtle text, labels</td></tr>
+<tr><td style="background:#FDF2F8;border:1px solid #eee;padding:4px 8px">Background</td><td>#FDF2F8</td><td>Page background</td></tr>
+<tr><td style="background:#fff;border:1px solid #eee;padding:4px 8px">Card White</td><td>#FFFFFF</td><td>Cards, panels</td></tr>
+</table>
+
+<h2>Design Elements</h2>
+<div class="flex">
+<div class="card">
+<h3>Rounded Corners</h3>
+<p>18-24px on all cards, buttons, inputs. Soft, friendly feel.</p>
+</div>
+<div class="card">
+<h3>Gradient Buttons</h3>
+<p>Pink-to-purple gradient with glow shadow effect.</p>
+</div>
+<div class="card">
+<h3>Soft Shadows</h3>
+<p>Pink-tinted drop shadows instead of harsh grays.</p>
+</div>
+<div class="card">
+<h3>Floral Motif</h3>
+<p>Flower symbol (&#x273F;) used throughout as decorative element.</p>
+</div>
+</div>
+
+<h2>Animations</h2>
+<table>
+<tr><th>Animation</th><th>Duration</th><th>Trigger</th></tr>
+<tr><td>Window Fade-In</td><td>600ms</td><td>App launch</td></tr>
+<tr><td>Page Transition</td><td>300ms</td><td>Navigation</td></tr>
+<tr><td>Progress Spinner</td><td>Continuous</td><td>During backup</td></tr>
+<tr><td>Completion Bounce</td><td>300ms</td><td>Backup done</td></tr>
+<tr><td>Dialog Fade-In</td><td>400ms</td><td>Customer dialog</td></tr>
+</table>
+
+<h2>Navigation</h2>
+<p>8-item sidebar with compact layout:</p>
+<table>
+<tr><th>Item</th><th>Icon</th><th>Style</th></tr>
+<tr><td>Dashboard</td><td>&#xE80F;</td><td>Default</td></tr>
+<tr><td>Backups</td><td>&#xE74F;</td><td>Default</td></tr>
+<tr><td>Restore</td><td>&#xE777;</td><td>Default</td></tr>
+<tr><td>History</td><td>&#xE81C;</td><td>With badge</td></tr>
+<tr><td>Settings</td><td>&#xE713;</td><td>Default</td></tr>
+<tr><td>Online Server</td><td>&#xE968;</td><td>Pink border</td></tr>
+<tr><td>About</td><td>&#xE946;</td><td>Default</td></tr>
+<tr><td>Help</td><td>&#xE946;</td><td>Purple border</td></tr>
+</table>
+
+<!-- 4. C# BACKEND -->
+<div class="page"></div>
+<h1>4. C# Backend &amp; Services</h1>
+<h2>Service Architecture</h2>
+<table>
+<tr><th>Service</th><th>Responsibility</th><th>Lines</th></tr>
+<tr><td>BackupService</td><td>Core backup engine, file copy, driver export</td><td>1,200+</td></tr>
+<tr><td>SshService</td><td>SSH/SFTP connection, upload, download</td><td>250+</td></tr>
+<tr><td>HistoryService</td><td>CSV-based history read/write</td><td>150+</td></tr>
+<tr><td>LanguageService</td><td>English/Farsi translations</td><td>300+</td></tr>
+<tr><td>BackupVerifier</td><td>File integrity checks, disk space</td><td>100+</td></tr>
+<tr><td>BrowserBackupService</td><td>Chrome/Edge/Firefox password backup</td><td>100+</td></tr>
+<tr><td>DriveHelper</td><td>Auto-detect best drive</td><td>50+</td></tr>
+<tr><td>SchedulerService</td><td>Auto-scheduling</td><td>80+</td></tr>
+<tr><td>UpdateService</td><td>Check for updates</td><td>50+</td></tr>
+<tr><td>WindowsInfoService</td><td>Product key, license info</td><td>80+</td></tr>
+</table>
+
+<h2>Key Classes</h2>
+<div class="flex">
+<div class="card">
+<h3>BackupJob</h3>
+<p>Data model for backup configuration. Contains categories (flags enum), type, schedule, source/destination paths.</p>
+</div>
+<div class="card">
+<h3>BackupProgress</h3>
+<p>Tracks real-time progress: percentage, speed, ETA, elapsed time, current file.</p>
+</div>
+<div class="card">
+<h3>BackupRecord</h3>
+<p>History entry with customer name, device name, date, files, size, status.</p>
+</div>
+</div>
+
+<h2>BackupCategories Flags Enum</h2>
+<pre>
+[Flags]
+public enum BackupCategories {
+    None = 0,
+    Documents = 1, Pictures = 2, Music = 4, Videos = 8,
+    Desktop = 16, Downloads = 32, Drivers = 64, Printers = 128,
+    WifiProfiles = 256, SystemInfo = 512, InstalledApps = 1024,
+    Fonts = 2048, Contacts = 4096, Bookmarks = 8192,
+    Registry = 32768, Favorites = 65536, SavedGames = 131072,
+    Links = 262144, Searches = 524284, Screenshots = 524288,
+    AppData = 1048576, OneDrive = 2097152, Templates = 8388608,
+    StartMenu = 16777216, Startup = 33554432
+}
+</pre>
+
+<!-- 5. BACKUP ENGINE -->
+<div class="page"></div>
+<h1>5. Backup Engine</h1>
+<h2>Backup Flow</h2>
+<ol>
+<li><strong>Count Files</strong> — Scan all selected folders to get total file count and size</li>
+<li><strong>Create Folder</strong> — Create timestamped backup directory</li>
+<li><strong>Copy Files</strong> — Copy each category with progress events every 5 files</li>
+<li><strong>Export System</strong> — Drivers, WiFi, System Info, Registry, Fonts, Apps</li>
+<li><strong>Backup Browser</strong> — Chrome, Edge, Firefox passwords and cookies</li>
+<li><strong>Backup Activation</strong> — Windows product key, license, manifest</li>
+<li><strong>Write Log</strong> — Create BackupLog.txt with all operations</li>
+<li><strong>Verify</strong> — Check all files exist and are readable</li>
+<li><strong>Save History</strong> — Append to history.csv</li>
+<li><strong>Auto-Open</strong> — Open backup folder in Explorer</li>
+</ol>
+
+<h2>Backup Types</h2>
+<table>
+<tr><th>Type</th><th>Description</th><th>Use Case</th></tr>
+<tr><td><span class="badge">Full</span></td><td>Complete copy of everything</td><td>First backup, full system</td></tr>
+<tr><td><span class="badge p">Incremental</span></td><td>Only changed files since last backup</td><td>Daily backups</td></tr>
+<tr><td><span class="badge o">Differential</span></td><td>Changed files since last full backup</td><td>Weekly backups</td></tr>
+<tr><td><span class="badge g">Mirror</span></td><td>Exact replica, deletes extra files</td><td>Synchronized folders</td></tr>
+</table>
+
+<h2>Progress Tracking</h2>
+<pre>
+BackupProgress {
+    TotalFiles: int          // Total files to backup
+    CurrentFileIndex: int    // Current file number
+    TotalBytes: long         // Total bytes to copy
+    CurrentBytes: long       // Bytes copied so far
+    CurrentFileName: string  // File being copied
+    CurrentCategory: string  // Category being processed
+    
+    // Computed
+    Percentage: double       // 0-100%
+    ETA: string              // "2m 15s remaining"
+    Elapsed: string          // "1m 42s"
+    SpeedFormatted: string   // "12.4 MB/s"
+    FileProgress: string     // "1,247 / 3,892 files"
+}
+</pre>
+
+<!-- 6. DRIVER BACKUP -->
+<div class="page"></div>
+<h1>6. Driver Backup System</h1>
+<h2>6-Layer Backup Strategy</h2>
+<table>
+<tr><th>#</th><th>Method</th><th>Command</th><th>Purpose</th></tr>
+<tr><td><span class="badge">1</span></td><td>PnPUtil</td><td><code>pnputil /export-driver *</code></td><td>All signed drivers</td></tr>
+<tr><td><span class="badge p">2</span></td><td>DISM</td><td><code>DISM /online /export-driver</code></td><td>Unsigned drivers</td></tr>
+<tr><td><span class="badge g">3</span></td><td>FileRepository</td><td>Copy folder</td><td>Full driver store</td></tr>
+<tr><td><span class="badge o">4</span></td><td>INF Files</td><td>Copy from Windows\INF</td><td>Driver install files</td></tr>
+<tr><td><span class="badge">5</span></td><td>System32\drivers</td><td>Copy .sys files</td><td>Driver binaries</td></tr>
+<tr><td><span class="badge p">6</span></td><td>Registry</td><td>Export class keys</td><td>GPU, Network, USB</td></tr>
+</table>
+
+<h2>What Gets Backed Up</h2>
+<div class="flex">
+<div class="card">
+<h3>Hardware Drivers</h3>
+<p>GPU (NVIDIA, AMD, Intel), Network/WiFi/Ethernet, Bluetooth, Audio (Realtek), Storage (NVMe, SATA, RAID), USB controllers, HID devices, Chipset</p>
+</div>
+<div class="card">
+<h3>Additional Data</h3>
+<p>setupapi.dev.log (install history), WMI driver details (names, versions, manufacturers), Driver registry classes, RESTORE_DRIVERS.bat script</p>
+</div>
+</div>
+
+<h2>Restore Commands</h2>
+<pre>Option 1: pnputil /add-driver "*.inf" /subdirs /install
+Option 2: DISM /Online /Add-Driver /Driver:"path" /Recurse
+Option 3: Copy FileRepository to C:\Windows\System32\DriverStore\FileRepository</pre>
+
+<!-- 7. ONLINE SERVER -->
+<div class="page"></div>
+<h1>7. Online Server Integration</h1>
+<h2>SSH/SFTP Connection</h2>
+<table>
+<tr><th>Feature</th><th>Implementation</th></tr>
+<tr><td>Connect</td><td>SSH.NET SshClient + SftpClient</td></tr>
+<tr><td>Server Info</td><td>hostname, uname, df, uptime commands</td></tr>
+<tr><td>Zip &amp; Upload</td><td>ZipFile.CreateFromDirectory + SftpClient.UploadFile</td></tr>
+<tr><td>List Backups</td><td>SftpClient.ListDirectory</td></tr>
+<tr><td>Delete</td><td>SftpClient.DeleteFile</td></tr>
+<tr><td>Download</td><td>SftpClient.DownloadFile + ZipFile.ExtractToDirectory</td></tr>
+</table>
+
+<h2>Backup Storage Path</h2>
+<pre>~/SmartBackups/CustomerName_LaptopName_20260616_0130.zip</pre>
+
+<h2>Wipe &amp; Restore Flow</h2>
+<ol>
+<li>Create backup locally with customer/device name</li>
+<li>Go to Online Server → Connect → Zip &amp; Upload</li>
+<li>Wipe disk / Install fresh Windows</li>
+<li>Install SmartBackup → Online Server → Connect</li>
+<li>See backups listed → Download and restore</li>
+</ol>
+
+<!-- 8. LANGUAGE -->
+<div class="page"></div>
+<h1>8. Language &amp; Localization</h1>
+<h2>English/Farsi Support</h2>
+<table>
+<tr><th>Feature</th><th>Description</th></tr>
+<tr><td>Toggle Button</td><td>EN/FA button in title bar</td></tr>
+<tr><td>RTL Layout</td><td>Entire app flips Right-to-Left for Farsi</td></tr>
+<tr><td>Translations</td><td>200+ keys covering all UI elements</td></tr>
+<tr><td>Persistence</td><td>Language saved to disk</td></tr>
+<tr><td>Font</td><td>B Nazanin for Farsi, Segoe UI for English</td></tr>
+</table>
+
+<h2>Translation Sample</h2>
+<table>
+<tr><th>English</th><th>Farsi</th></tr>
+<tr><td>Dashboard</td><td>داشبورد</td></tr>
+<tr><td>Backups</td><td>بازیابی</td></tr>
+<tr><td>Settings</td><td>تنظیمات</td></tr>
+<tr><td>Online Server</td><td>سرور آنلاین</td></tr>
+<tr><td>Documents</td><td>اسناد</td></tr>
+<tr><td>Drivers</td><td>درایورها</td></tr>
+<tr><td>Completed</td><td>تکمیل شده</td></tr>
+<tr><td>Start Smart Backup</td><td>شروع بازیابی هوشمند</td></tr>
+</table>
+
+<!-- 9. FEATURES -->
+<div class="page"></div>
+<h1>9. Complete Feature List</h1>
+<h2>Backup Categories (25+)</h2>
+<div class="flex">
+<div>
+<h3>User Folders</h3>
+<ul>
+<li>Documents, Pictures, Music, Videos</li>
+<li>Desktop, Downloads, Contacts</li>
+<li>Favorites, Saved Games, Links</li>
+<li>Searches, Screenshots</li>
+</ul>
+</div>
+<div>
+<h3>System</h3>
+<ul>
+<li>Drivers (6 methods)</li>
+<li>Printers, WiFi, System Info</li>
+<li>Registry, Fonts, Apps</li>
+<li>Browser Passwords</li>
+<li>Windows Activation</li>
+</ul>
+</div>
+<div>
+<h3>Extra</h3>
+<ul>
+<li>AppData, OneDrive</li>
+<li>Templates, Start Menu</li>
+<li>Startup Programs</li>
+<li>Bookmarks</li>
+</ul>
+</div>
+</div>
+
+<h2>UI Features</h2>
+<ul>
+<li>Dashboard with stats cards</li>
+<li>Customer/device name tracking</li>
+<li>Live progress with ETA, speed, file count</li>
+<li>Spinner animation during backup</li>
+<li>Backup verification after completion</li>
+<li>Disk space check before backup</li>
+<li>Pre-backup preview log</li>
+<li>Force cancel button</li>
+<li>Auto-open backup folder</li>
+<li>Help guide page</li>
+<li>About page with developer info</li>
+<li>English/Farsi language toggle</li>
+<li>Bloom theme with animations</li>
+<li>System restore point creation</li>
+<li>Backup All Images one-click</li>
+</ul>
+
+<h2>Online Features</h2>
+<ul>
+<li>SSH/SFTP to Linux VPS</li>
+<li>Zip &amp; upload backups</li>
+<li>List/delete server backups</li>
+<li>Network backup (NAS/SMB)</li>
+<li>Auto-update check</li>
+</ul>
+
+<!-- 10. API -->
+<div class="page"></div>
+<h1>10. API Reference</h1>
+<h2>BackupService</h2>
+<pre>
+// Start backup
+var history = await backupService.StartBackupAsync(job);
+
+// Get preview before backup
+var preview = await backupService.GetBackupPreviewAsync(job);
+
+// Cancel running backup
+backupService.CancelBackup();
+
+// Verify backup
+var result = await BackupVerifier.VerifyBackupAsync(path, null);
+
+// Check disk space
+var check = await BackupVerifier.CheckDiskSpaceAsync(path, requiredBytes);
+</pre>
+
+<h2>SshService</h2>
+<pre>
+// Connect to server
+bool connected = await sshService.ConnectAsync(host, port, user, pass);
+
+// Upload backup
+string remotePath = await sshService.ZipAndUploadAsync(
+    localFolder, customer, laptop, progressCallback);
+
+// List backups
+var files = await sshService.ListBackupsAsync(remotePath);
+
+// Download backup
+await sshService.DownloadAndExtractAsync(remotePath, localPath, callback);
+</pre>
+
+<h2>HistoryService</h2>
+<pre>
+// Get all records
+var records = historyService.GetAll();
+
+// Save record
+historyService.Save(new BackupRecord { ... });
+
+// Clear history
+historyService.Clear();
+</pre>
+
+<h2>LanguageService</h2>
+<pre>
+// Translate
+string text = LanguageService.T("Dashboard");
+
+// Toggle language
+LanguageService.ToggleLanguage();
+
+// Check RTL
+bool isRtl = LanguageService.IsRtl;
+</pre>
+
+<!-- 11. INSTALL -->
+<div class="page"></div>
+<h1>11. Installation &amp; Deployment</h1>
+<h2>Requirements</h2>
+<table>
+<tr><th>Requirement</th><th>Version</th></tr>
+<tr><td>Windows</td><td>7/8/10/11</td></tr>
+<tr><td>.NET Framework</td><td>4.7.2</td></tr>
+<tr><td>Visual Studio</td><td>2019/2022</td></tr>
+<tr><td>Admin Rights</td><td>For drivers &amp; restore point</td></tr>
+</table>
+
+<h2>Build Steps</h2>
+<ol>
+<li>Open <code>SmartBackup.csproj</code> in Visual Studio</li>
+<li>Restore NuGet packages (SSH.NET)</li>
+<li>Build (Ctrl+Shift+B)</li>
+<li>Run (F5)</li>
+</ol>
+
+<h2>Deployment</h2>
+<pre>
+# Build Release
+msbuild SmartBackup.csproj /p:Configuration=Release
+
+# Output
+bin\Release\SmartBackup.exe
+bin\Release\Renci.SshNet.dll
+bin\Release\Microsoft.Bcl.AsyncInterfaces.dll
+</pre>
+
+<!-- 12. CHANGELOG -->
+<div class="page"></div>
+<h1>12. Changelog</h1>
+<h2>v1.0.0 — June 2026</h2>
+<h3>Added</h3>
+<ul>
+<li>Complete backup system with 25+ categories</li>
+<li>6-method driver backup</li>
+<li>Browser password backup (Chrome, Edge, Firefox)</li>
+<li>Windows activation backup</li>
+<li>Online server backup (SSH/SFTP)</li>
+<li>Network backup support</li>
+<li>System restore point creation</li>
+<li>Customer/device tracking</li>
+<li>Live progress with ETA</li>
+<li>Backup verification</li>
+<li>English/Farsi language with RTL</li>
+<li>Bloom theme with animations</li>
+<li>Help guide and About page</li>
+</ul>
+
+<h3>Fixed</h3>
+<ul>
+<li>Progress bar stuck at 0%</li>
+<li>History not saving</li>
+<li>Customer dialog button styling</li>
+<li>Online Server button visibility</li>
+<li>Sidebar layout overflow</li>
+<li>XAML tag mismatches</li>
+<li>C# 7.3 compatibility issues</li>
+</ul>
+
+<div class="footer">
+&#x273F; SmartBackup v1.0.0 — Smart &amp; Automatic Backup Recovery<br>
+Documentation generated June 2026 | Developer: Ali Dehshiri Pariz
+</div>
+
+</div>
+</body>
+</html>

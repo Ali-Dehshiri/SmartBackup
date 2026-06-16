@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>HistoryService.cs - Code Documentation</title>
+<style>
+@page{size:A4;margin:18mm}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Segoe UI',monospace;color:#2D2D44;line-height:1.7;background:#fff}
+.cover{page-break-after:always;display:flex;flex-direction:column;justify-content:center;align-items:center;min-height:100vh;background:linear-gradient(135deg,#FDF2F8,#EDE9FE 50%,#FCE7F3);text-align:center;padding:40px}
+.cover h1{font-size:36px;background:linear-gradient(135deg,#FF6B9D,#C084FC);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.cover .sub{font-size:18px;color:#7C3AED;margin:10px 0 30px}
+.cover .flower{font-size:50px;margin-bottom:15px}
+.content{max-width:820px;margin:0 auto;padding:30px 40px}
+h1{font-size:26px;color:#4A1942;margin:30px 0 12px;padding-bottom:6px;border-bottom:2px solid #FF6B9D}
+h2{font-size:20px;color:#7C3AED;margin:22px 0 10px}
+pre{background:#1e1e2e;color:#cdd6f4;padding:16px;border-radius:10px;font-size:12px;overflow-x:auto;margin:10px 0;line-height:1.5}
+.card{background:#FDF2F8;border-radius:12px;padding:14px;margin:10px 0;border-left:4px solid #FF6B9D}
+.card h3{margin:0 0 4px;font-size:14px;color:#FF6B9D}
+.card p{margin:0;font-size:13px;color:#4A4A6A}
+table{width:100%;border-collapse:collapse;margin:12px 0;font-size:12px}
+th{background:linear-gradient(135deg,#FF6B9D,#C084FC);color:#fff;padding:8px 12px;text-align:left}
+td{padding:6px 12px;border-bottom:1px solid #F0F0F5}
+.footer{text-align:center;margin-top:30px;padding:15px;color:#C4B5FD;font-size:10px;border-top:1px solid #F0F0F5}
+</style>
+</head>
+<body>
+<div class="cover">
+<div class="flower">&#x273F;</div>
+<h1>HistoryService.cs</h1>
+<div class="sub">History Storage — 150+ Lines</div>
+<p style="color:#C4B5FD">CSV-based backup history persistence</p>
+</div>
+<div class="content">
+
+<h1>File Overview</h1>
+<div class="card">
+<h3>Purpose</h3>
+<p>HistoryService manages backup history using a simple CSV file (pipe-delimited). It stores customer names, device names, dates, file counts, and status for each backup.</p>
+</div>
+
+<h1>Data Format</h1>
+<pre>history.csv (pipe-delimited):
+Id|CustomerName|LaptopName|JobName|BackupPath|BackupDate|Status|FilesCopied|SizeFormatted|Duration|Categories|BackupType
+
+Example:
+abc123|John|Dell XPS|John - Dell XPS|E:\Backups\...|2026-06-16T01:00:00|Completed|1247|2.1 GB|5m 30s|Full|Full</pre>
+
+<h1>Key Methods</h1>
+
+<h2>Save()</h2>
+<pre><span class="code-kw">public void</span> <span class="code-hl">Save</span>(BackupRecord record)
+{
+    <span class="code-kw">try</span>
+    {
+        <span class="code-kw">var</span> line = <span class="code-kw">string</span>.Join("|",
+            Escape(record.Id),
+            Escape(record.CustomerName),
+            Escape(record.LaptopName),
+            Escape(record.JobName),
+            Escape(record.BackupPath),
+            record.BackupDate.ToString("O"),
+            Escape(record.Status),
+            record.FilesCopied.ToString(),
+            Escape(record.SizeFormatted),
+            Escape(record.Duration),
+            Escape(record.Categories),
+            Escape(record.BackupType)
+        );
+        
+        File.AppendAllText(_historyFile, line + Environment.NewLine, Encoding.UTF8);
+    }
+    <span class="code-kw">catch</span> (Exception ex)
+    {
+        System.Diagnostics.Debug.WriteLine($"History save error: {ex.Message}");
+    }
+}</pre>
+
+<h2>GetAll()</h2>
+<pre><span class="code-kw">public</span> List&lt;BackupRecord&gt; <span class="code-hl">GetAll</span>()
+{
+    <span class="code-kw">var</span> records = <span class="code-kw">new</span> List&lt;BackupRecord&gt;();
+    <span class="code-kw">if</span> (!File.Exists(_historyFile)) <span class="code-kw">return</span> records;
+    
+    <span class="code-kw">var</span> lines = File.ReadAllLines(_historyFile, Encoding.UTF8);
+    <span class="code-kw">foreach</span> (<span class="code-kw">var</span> line <span class="code-kw">in</span> lines)
+    {
+        <span class="code-kw">if</span> (<span class="code-kw">string</span>.IsNullOrWhiteSpace(line)) <span class="code-kw">continue</span>;
+        <span class="code-kw">var</span> parts = line.Split('|');
+        <span class="code-kw">if</span> (parts.Length &lt; 10) <span class="code-kw">continue</span>;
+        
+        <span class="code-kw">var</span> record = <span class="code-kw">new</span> BackupRecord();
+        <span class="code-kw">int</span> idx = 0;
+        record.Id = GetPart(parts, <span class="code-kw">ref</span> idx);
+        record.CustomerName = GetPart(parts, <span class="code-kw">ref</span> idx);
+        <span class="code-cm">// ... parse all fields</span>
+        
+        records.Add(record);
+    }
+    
+    <span class="code-kw">return</span> records.OrderByDescending(r =&gt; r.BackupDate).ToList();
+}</pre>
+
+<h1>Data Model</h1>
+<pre><span class="code-kw">public class</span> BackupRecord {
+    <span class="code-kw">string</span> Id;              <span class="code-cm">// GUID</span>
+    <span class="code-kw">string</span> CustomerName;    <span class="code-cm">// From dialog</span>
+    <span class="code-kw">string</span> LaptopName;      <span class="code-cm">// From dialog</span>
+    <span class="code-kw">string</span> JobName;         <span class="code-cm">// Backup job name</span>
+    <span class="code-kw">string</span> BackupPath;      <span class="code-cm">// Full path</span>
+    DateTime BackupDate;     <span class="code-cm">// When backup ran</span>
+    <span class="code-kw">string</span> Status;          <span class="code-cm">// Completed/Failed</span>
+    <span class="code-kw">int</span> FilesCopied;        <span class="code-cm">// File count</span>
+    <span class="code-kw">string</span> SizeFormatted;   <span class="code-cm">// "2.1 GB"</span>
+    <span class="code-kw">string</span> Duration;        <span class="code-cm">// "5m 30s"</span>
+    <span class="code-kw">string</span> Categories;      <span class="code-cm">// Backup type</span>
+    <span class="code-kw">string</span> BackupType;      <span class="code-cm">// Full/Incremental/etc</span>
+}</pre>
+
+<div class="card">
+<h3>Why CSV instead of JSON/SQLite?</h3>
+<p>CSV is the simplest format that works with .NET Framework 4.7.2 without external packages. Pipe delimiter avoids comma conflicts in file paths. Human-readable and editable.</p>
+</div>
+
+<div class="footer">HistoryService.cs — SmartBackup v1.0.0</div>
+</div>
+</body>
+</html>

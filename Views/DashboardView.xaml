@@ -1,0 +1,195 @@
+<UserControl x:Class="SmartBackup.Views.DashboardView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="clr-namespace:SmartBackup.ViewModels">
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- Stats Cards -->
+        <UniformGrid Grid.Row="0" Columns="3" Margin="0,0,0,18">
+            <!-- Total Backup Size -->
+            <Border Background="White" CornerRadius="18" Padding="20" Margin="0,0,8,0">
+                <Border.Effect>
+                    <DropShadowEffect BlurRadius="24" ShadowDepth="4" Opacity="0.05" Color="#FF6B9D"/>
+                </Border.Effect>
+                <StackPanel>
+                    <Border Width="40" Height="40" CornerRadius="12" HorizontalAlignment="Left" Margin="0,0,0,10">
+                        <Border.Background>
+                            <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                                <GradientStop Color="#FFF1F2" Offset="0"/>
+                                <GradientStop Color="#FCE7F3" Offset="1"/>
+                            </LinearGradientBrush>
+                        </Border.Background>
+                        <TextBlock Text="&#xE74F;" FontFamily="Segoe MDL2 Assets" FontSize="16" Foreground="#FF6B9D" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                    </Border>
+                    <TextBlock Text="{Binding TotalBackupSize}" FontSize="22" FontWeight="Bold" Foreground="#4A1942"/>
+                    <TextBlock Text="Total Backup Size" FontSize="11" Foreground="#C4B5FD" Margin="0,2,0,8"/>
+                    <Border Background="#F0FDF4" CornerRadius="6" Padding="6,3" HorizontalAlignment="Left">
+                        <TextBlock Text="{Binding ActiveJobs, StringFormat='{}{0} active jobs'}" FontSize="10" FontWeight="SemiBold" Foreground="#22C55E"/>
+                    </Border>
+                </StackPanel>
+            </Border>
+
+            <!-- Total Backups -->
+            <Border Background="White" CornerRadius="18" Padding="20" Margin="4,0,4,0">
+                <Border.Effect>
+                    <DropShadowEffect BlurRadius="24" ShadowDepth="4" Opacity="0.05" Color="#C084FC"/>
+                </Border.Effect>
+                <StackPanel>
+                    <Border Width="40" Height="40" CornerRadius="12" HorizontalAlignment="Left" Margin="0,0,0,10">
+                        <Border.Background>
+                            <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                                <GradientStop Color="#F5F3FF" Offset="0"/>
+                                <GradientStop Color="#EDE9FE" Offset="1"/>
+                            </LinearGradientBrush>
+                        </Border.Background>
+                        <TextBlock Text="&#xE74E;" FontFamily="Segoe MDL2 Assets" FontSize="16" Foreground="#C084FC" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                    </Border>
+                    <TextBlock Text="{Binding TotalBackups}" FontSize="22" FontWeight="Bold" Foreground="#4A1942"/>
+                    <TextBlock Text="Total Backups" FontSize="11" Foreground="#C4B5FD" Margin="0,2,0,8"/>
+                    <Border Background="#F0FDF4" CornerRadius="6" Padding="6,3" HorizontalAlignment="Left">
+                        <TextBlock Text="{Binding CompletedToday, StringFormat='{}{0} completed today'}" FontSize="10" FontWeight="SemiBold" Foreground="#22C55E"/>
+                    </Border>
+                </StackPanel>
+            </Border>
+
+            <!-- Files Backed Up -->
+            <Border Background="White" CornerRadius="18" Padding="20" Margin="8,0,0,0">
+                <Border.Effect>
+                    <DropShadowEffect BlurRadius="24" ShadowDepth="4" Opacity="0.05" Color="#FB7185"/>
+                </Border.Effect>
+                <StackPanel>
+                    <Border Width="40" Height="40" CornerRadius="12" HorizontalAlignment="Left" Margin="0,0,0,10">
+                        <Border.Background>
+                            <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                                <GradientStop Color="#FFF7ED" Offset="0"/>
+                                <GradientStop Color="#FFEDD5" Offset="1"/>
+                            </LinearGradientBrush>
+                        </Border.Background>
+                        <TextBlock Text="&#xE8B7;" FontFamily="Segoe MDL2 Assets" FontSize="16" Foreground="#FB923C" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                    </Border>
+                    <TextBlock Text="{Binding TotalFilesBackedUp}" FontSize="22" FontWeight="Bold" Foreground="#4A1942"/>
+                    <TextBlock Text="Files Protected" FontSize="11" Foreground="#C4B5FD" Margin="0,2,0,8"/>
+                    <Border Background="#FFF1F2" CornerRadius="6" Padding="6,3" HorizontalAlignment="Left">
+                        <TextBlock Text="Across all jobs" FontSize="10" FontWeight="SemiBold" Foreground="#FF6B9D"/>
+                    </Border>
+                </StackPanel>
+            </Border>
+        </UniformGrid>
+
+        <!-- Content Area -->
+        <Grid Grid.Row="1">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="280"/>
+            </Grid.ColumnDefinitions>
+
+            <!-- Backup Jobs List -->
+            <Border Grid.Column="0" Background="White" CornerRadius="18" Padding="22" Margin="0,0,12,0">
+                <Border.Effect>
+                    <DropShadowEffect BlurRadius="24" ShadowDepth="4" Opacity="0.05" Color="#FF6B9D"/>
+                </Border.Effect>
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+
+                    <Grid Grid.Row="0" Margin="0,0,0,16">
+                        <TextBlock Text="Your Backup Jobs" Style="{StaticResource SectionTitle}" VerticalAlignment="Center"/>
+                        <Border Background="#FDF2F8" CornerRadius="10" Padding="10,6" HorizontalAlignment="Right" Cursor="Hand">
+                            <TextBlock Text="View All" FontSize="11" FontWeight="SemiBold" Foreground="#FF6B9D"/>
+                        </Border>
+                    </Grid>
+
+                    <ItemsControl Grid.Row="1" ItemsSource="{Binding MainVM.BackupJobs}">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <Border Background="#FDF2F8" CornerRadius="14" Padding="16" Margin="0,0,0,8">
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="Auto"/>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="Auto"/>
+                                        </Grid.ColumnDefinitions>
+                                        <Border Width="42" Height="42" CornerRadius="21" Grid.Column="0" VerticalAlignment="Center">
+                                            <Border.Background>
+                                                <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                                                    <GradientStop Color="#FF6B9D" Offset="0"/>
+                                                    <GradientStop Color="#C084FC" Offset="1"/>
+                                                </LinearGradientBrush>
+                                            </Border.Background>
+                                            <TextBlock Text="&#x273F;" FontSize="16" Foreground="White" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                        </Border>
+                                        <StackPanel Grid.Column="1" Margin="14,0,0,0" VerticalAlignment="Center">
+                                            <TextBlock Text="{Binding Name}" FontSize="13" FontWeight="SemiBold" Foreground="#4A1942"/>
+                                            <TextBlock FontSize="11" Foreground="#C4B5FD" Margin="0,2,0,0">
+                                                <Run Text="{Binding FileCount, Mode=OneWay}"/>
+                                                <Run Text=" files - "/>
+                                                <Run Text="{Binding TotalSizeFormatted, Mode=OneWay}"/>
+                                            </TextBlock>
+                                        </StackPanel>
+                                        <StackPanel Grid.Column="2" VerticalAlignment="Center" HorizontalAlignment="Right">
+                                            <Border Background="#F0FDF4" CornerRadius="8" Padding="8,4" HorizontalAlignment="Right">
+                                                <TextBlock Text="{Binding Frequency}" FontSize="10" FontWeight="Bold" Foreground="#22C55E"/>
+                                            </Border>
+                                        </StackPanel>
+                                    </Grid>
+                                </Border>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </Grid>
+            </Border>
+
+            <!-- Right Panel -->
+            <Grid Grid.Column="1">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+
+                <!-- Next Backup -->
+                <Border Grid.Row="0" Background="White" CornerRadius="18" Padding="22">
+                    <Border.Effect>
+                        <DropShadowEffect BlurRadius="24" ShadowDepth="4" Opacity="0.05" Color="#C084FC"/>
+                    </Border.Effect>
+                    <StackPanel>
+                        <TextBlock Text="Next Scheduled Backup" Style="{StaticResource SectionTitle}" Margin="0,0,0,12"/>
+                        <TextBlock Text="{Binding NextScheduledBackup}" FontSize="14" FontWeight="SemiBold" Foreground="#FF6B9D"/>
+                        <TextBlock Text="{Binding LastBackupTime, StringFormat='Last backup: {0}'}" FontSize="11" Foreground="#C4B5FD" Margin="0,6,0,0"/>
+                    </StackPanel>
+                </Border>
+
+                <!-- Storage Info -->
+                <Border Grid.Row="1" CornerRadius="18" Padding="22" Margin="0,12,0,0">
+                    <Border.Background>
+                        <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                            <GradientStop Color="#FF6B9D" Offset="0"/>
+                            <GradientStop Color="#C084FC" Offset="1"/>
+                        </LinearGradientBrush>
+                    </Border.Background>
+                    <Border.Effect>
+                        <DropShadowEffect BlurRadius="24" ShadowDepth="6" Opacity="0.15" Color="#FF6B9D"/>
+                    </Border.Effect>
+                    <StackPanel>
+                        <TextBlock Text="&#x2728; Storage Overview" FontSize="14" FontWeight="SemiBold" Foreground="White" Margin="0,0,0,4"/>
+                        <TextBlock Text="Your data is safe and protected" FontSize="12" Foreground="White" Opacity="0.9" Margin="0,0,0,14"/>
+                        <Border Height="6" CornerRadius="3" Background="White" Opacity="0.3">
+                            <Border Width="120" Height="6" CornerRadius="3" HorizontalAlignment="Left">
+                                <Border.Background>
+                                    <SolidColorBrush Color="White"/>
+                                </Border.Background>
+                            </Border>
+                        </Border>
+                        <TextBlock Text="{Binding TotalBackupSize, StringFormat='{}{0} used'}" FontSize="11" Foreground="White" Opacity="0.8" Margin="0,8,0,0"/>
+                    </StackPanel>
+                </Border>
+            </Grid>
+        </Grid>
+    </Grid>
+</UserControl>

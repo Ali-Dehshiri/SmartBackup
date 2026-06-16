@@ -1,0 +1,167 @@
+<UserControl x:Class="SmartBackup.Views.BackupView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Name="BackupViewControl">
+
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*"/>
+            <ColumnDefinition Width="340"/>
+        </Grid.ColumnDefinitions>
+
+        <!-- Backup Categories Selection -->
+        <Border Grid.Column="0" Background="White" CornerRadius="18" Padding="22" Margin="0,0,12,0">
+            <Border.Effect>
+                <DropShadowEffect BlurRadius="24" ShadowDepth="4" Opacity="0.05" Color="#FF6B9D"/>
+            </Border.Effect>
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+
+                <Grid Grid.Row="0" Margin="0,0,0,16">
+                    <TextBlock Text="Select What to Backup" Style="{StaticResource SectionTitle}" VerticalAlignment="Center"/>
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                        <Border Background="#FDF2F8" CornerRadius="10" Padding="10,6" Cursor="Hand" Margin="0,0,8,0" MouseLeftButtonDown="SelectAll_Click">
+                            <TextBlock Text="Select All" FontSize="11" FontWeight="SemiBold" Foreground="#FF6B9D"/>
+                        </Border>
+                        <Border Background="#F5F3FF" CornerRadius="10" Padding="10,6" Cursor="Hand" MouseLeftButtonDown="DeselectAll_Click">
+                            <TextBlock Text="Deselect All" FontSize="11" Foreground="#C4B5FD"/>
+                        </Border>
+                    </StackPanel>
+                </Grid>
+
+                <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
+                    <StackPanel>
+                        <!-- User Folders -->
+                        <Border CornerRadius="12" Padding="10,8" Margin="0,0,0,10" Opacity="1">
+                            <Border.Background>
+                                <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
+                                    <GradientStop Color="#FDF2F8" Offset="0"/>
+                                    <GradientStop Color="#F5F3FF" Offset="1"/>
+                                </LinearGradientBrush>
+                            </Border.Background>
+                            <TextBlock Text="USER FOLDERS" FontSize="10" FontWeight="Bold" Foreground="#C084FC"/>
+                        </Border>
+
+                        <CheckBox x:Name="ChkDocuments" Content="Documents" IsChecked="True" Foreground="#4A1942" FontSize="13" FontWeight="SemiBold" Margin="4,0,0,6" Cursor="Hand"/>
+                        <CheckBox x:Name="ChkPictures" Content="Pictures" IsChecked="True" Foreground="#4A1942" FontSize="13" FontWeight="SemiBold" Margin="4,0,0,6" Cursor="Hand"/>
+                        <CheckBox x:Name="ChkMusic" Content="Music" IsChecked="True" Foreground="#4A1942" FontSize="13" FontWeight="SemiBold" Margin="4,0,0,6" Cursor="Hand"/>
+                        <CheckBox x:Name="ChkVideos" Content="Videos" IsChecked="True" Foreground="#4A1942" FontSize="13" FontWeight="SemiBold" Margin="4,0,0,6" Cursor="Hand"/>
+                        <CheckBox x:Name="ChkDesktop" Content="Desktop" IsChecked="True" Foreground="#4A1942" FontSize="13" FontWeight="SemiBold" Margin="4,0,0,6" Cursor="Hand"/>
+                        <CheckBox x:Name="ChkDownloads" Content="Downloads" IsChecked="True" Foreground="#4A1942" FontSize="13" FontWeight="SemiBold" Margin="4,0,0,6" Cursor="Hand"/>
+                        <CheckBox x:Name="ChkContacts" Content="Contacts" Foreground="#4A1942" FontSize="13" FontWeight="SemiBold" Margin="4,0,0,6" Cursor="Hand"/>
+                        <CheckBox x:Name="ChkFavorites" Content="Favorites" Foreground="#4A1942" FontSize="13" FontWeight="SemiBold" Margin="4,0,0,6" Cursor="Hand"/>
+                        <CheckBox x:Name="ChkSavedGames" Content="Saved Games" Foreground="#4A1942" FontSize="13" FontWeight="SemiBold" Margin="4,0,0,6" Cursor="Hand"/>
+                        <CheckBox x:Name="ChkLinks" Content="Links" Foreground="#4A1942" FontSize="13" FontWeight="SemiBold" Margin="4,0,0,6" Cursor="Hand"/>
+                        <CheckBox x:Name="ChkSearches" Content="Searches" Foreground="#4A1942" FontSize="13" FontWeight="SemiBold" Margin="4,0,0,14" Cursor="Hand"/>
+
+                        <!-- System -->
+                        <Border CornerRadius="12" Padding="10,8" Margin="0,0,0,10">
+                            <Border.Background>
+                                <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
+                                    <GradientStop Color="#FDF2F8" Offset="0"/>
+                                    <GradientStop Color="#F5F3FF" Offset="1"/>
+                                </LinearGradientBrush>
+                            </Border.Background>
+                            <TextBlock Text="SYSTEM &amp; CONFIGURATION" FontSize="10" FontWeight="Bold" Foreground="#C084FC"/>
+                        </Border>
+
+                        <CheckBox x:Name="ChkDrivers" Content="Drivers" IsChecked="True" Foreground="#4A1942" FontSize="13" FontWeight="SemiBold" Margin="4,0,0,6" Cursor="Hand"/>
+                        <CheckBox x:Name="ChkPrinters" Content="Printers &amp; Printer Drivers" IsChecked="True" Foreground="#4A1942" FontSize="13" FontWeight="SemiBold" Margin="4,0,0,6" Cursor="Hand"/>
+                        <CheckBox x:Name="ChkWifi" Content="WiFi Profiles &amp; Passwords" IsChecked="True" Foreground="#4A1942" FontSize="13" FontWeight="SemiBold" Margin="4,0,0,6" Cursor="Hand"/>
+                        <CheckBox x:Name="ChkSystemInfo" Content="System Info (IP, Disks, Firewall, Env)" IsChecked="True" Foreground="#4A1942" FontSize="13" FontWeight="SemiBold" Margin="4,0,0,6" Cursor="Hand"/>
+                        <CheckBox x:Name="ChkRegistry" Content="Registry Hives" Foreground="#4A1942" FontSize="13" FontWeight="SemiBold" Margin="4,0,0,6" Cursor="Hand"/>
+                        <CheckBox x:Name="ChkFonts" Content="System Fonts" IsChecked="True" Foreground="#4A1942" FontSize="13" FontWeight="SemiBold" Margin="4,0,0,14" Cursor="Hand"/>
+
+                        <!-- Apps & Data -->
+                        <Border CornerRadius="12" Padding="10,8" Margin="0,0,0,10">
+                            <Border.Background>
+                                <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
+                                    <GradientStop Color="#FDF2F8" Offset="0"/>
+                                    <GradientStop Color="#F5F3FF" Offset="1"/>
+                                </LinearGradientBrush>
+                            </Border.Background>
+                            <TextBlock Text="APPS &amp; DATA" FontSize="10" FontWeight="Bold" Foreground="#C084FC"/>
+                        </Border>
+
+                        <CheckBox x:Name="ChkApps" Content="Installed Apps List" IsChecked="True" Foreground="#4A1942" FontSize="13" FontWeight="SemiBold" Margin="4,0,0,6" Cursor="Hand"/>
+                        <CheckBox x:Name="ChkBookmarks" Content="Browser Bookmarks (Chrome, Edge, Firefox)" Foreground="#4A1942" FontSize="13" FontWeight="SemiBold" Margin="4,0,0,14" Cursor="Hand"/>
+
+                        <!-- Extra Folders -->
+                        <Border CornerRadius="12" Padding="10,8" Margin="0,0,0,10">
+                            <Border.Background>
+                                <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
+                                    <GradientStop Color="#FDF2F8" Offset="0"/>
+                                    <GradientStop Color="#F5F3FF" Offset="1"/>
+                                </LinearGradientBrush>
+                            </Border.Background>
+                            <TextBlock Text="EXTRA FOLDERS &amp; DATA" FontSize="10" FontWeight="Bold" Foreground="#C084FC"/>
+                        </Border>
+
+                        <CheckBox x:Name="ChkScreenshots" Content="Screenshots" Foreground="#4A1942" FontSize="13" FontWeight="SemiBold" Margin="4,0,0,6" Cursor="Hand"/>
+                        <CheckBox x:Name="ChkAppData" Content="AppData (app settings &amp; configs)" Foreground="#4A1942" FontSize="13" FontWeight="SemiBold" Margin="4,0,0,6" Cursor="Hand"/>
+                        <CheckBox x:Name="ChkOneDrive" Content="OneDrive" Foreground="#4A1942" FontSize="13" FontWeight="SemiBold" Margin="4,0,0,6" Cursor="Hand"/>
+                        <CheckBox x:Name="ChkTemplates" Content="Templates" Foreground="#4A1942" FontSize="13" FontWeight="SemiBold" Margin="4,0,0,6" Cursor="Hand"/>
+                        <CheckBox x:Name="ChkStartMenu" Content="Start Menu Shortcuts" Foreground="#4A1942" FontSize="13" FontWeight="SemiBold" Margin="4,0,0,6" Cursor="Hand"/>
+                        <CheckBox x:Name="ChkStartup" Content="Startup Programs" Foreground="#4A1942" FontSize="13" FontWeight="SemiBold" Margin="4,0,0,0" Cursor="Hand"/>
+                    </StackPanel>
+                </ScrollViewer>
+
+                <Button Content="&#x273F;  Backup All Images" Style="{StaticResource SecondaryButton}" HorizontalAlignment="Stretch" Margin="0,0,0,8" Click="BackupImages_Click"/>
+                <Button x:Name="BtnRestorePoint" Content="&#x2714;  Create System Restore Point" Style="{StaticResource SecondaryButton}" HorizontalAlignment="Stretch" Margin="0,0,0,8" Click="RestorePoint_Click"/>
+                <Button Grid.Row="2" Content="&#x273F;  Start Smart Backup" Style="{StaticResource PrimaryButton}" HorizontalAlignment="Stretch" Click="StartBackup_Click"/>
+            </Grid>
+        </Border>
+
+        <!-- Right Panel -->
+        <Grid Grid.Column="1">
+
+                <!-- Job Config -->
+                <Border Grid.Row="0" Background="White" CornerRadius="18" Padding="20" Margin="0,0,0,12">
+                    <Border.Effect>
+                        <DropShadowEffect BlurRadius="24" ShadowDepth="4" Opacity="0.05" Color="#C084FC"/>
+                    </Border.Effect>
+                    <StackPanel>
+                        <TextBlock Text="Backup Settings" Style="{StaticResource SectionTitle}" Margin="0,0,0,14"/>
+
+                    <TextBlock Text="Job Name" Style="{StaticResource CardLabel}" Margin="0,0,0,4"/>
+                    <Border Background="#FDF2F8" CornerRadius="10" Padding="10" Margin="0,0,0,10">
+                        <TextBox x:Name="TxtJobName" Text="Smart Backup" BorderThickness="0" Background="Transparent" FontSize="12" Foreground="#4A1942" FontWeight="SemiBold"/>
+                    </Border>
+
+                    <TextBlock Text="Destination" Style="{StaticResource CardLabel}" Margin="0,0,0,4"/>
+                    <Border Background="#FDF2F8" CornerRadius="10" Padding="10" Margin="0,0,0,10" Cursor="Hand" MouseLeftButtonDown="DestBorder_Click">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="&#xE8CE;" FontFamily="Segoe MDL2 Assets" FontSize="13" Foreground="#C084FC" VerticalAlignment="Center" Margin="0,0,8,0"/>
+                            <TextBlock x:Name="TxtDestination" Text="Auto-detecting..." Foreground="#4A1942" FontSize="12" FontWeight="SemiBold" VerticalAlignment="Center"/>
+                        </StackPanel>
+                    </Border>
+                    <TextBlock x:Name="TxtDriveInfo" Text="" FontSize="10" Foreground="#22C55E" Margin="0,0,0,10"/>
+
+                    <TextBlock Text="Backup Type" Style="{StaticResource CardLabel}" Margin="0,0,0,4"/>
+                    <Border Background="#FDF2F8" CornerRadius="10" Padding="10" Margin="0,0,0,10">
+                        <ComboBox x:Name="CmbBackupType" SelectedIndex="0" BorderThickness="0" Background="Transparent" FontSize="12" Foreground="#4A1942">
+                            <ComboBoxItem Content="Full Backup"/>
+                            <ComboBoxItem Content="Incremental"/>
+                            <ComboBoxItem Content="Differential"/>
+                            <ComboBoxItem Content="Mirror"/>
+                        </ComboBox>
+                    </Border>
+
+                    <TextBlock Text="Schedule" Style="{StaticResource CardLabel}" Margin="0,0,0,4"/>
+                    <Border Background="#FDF2F8" CornerRadius="10" Padding="10">
+                        <ComboBox x:Name="CmbSchedule" SelectedIndex="0" BorderThickness="0" Background="Transparent" FontSize="12" Foreground="#4A1942">
+                            <ComboBoxItem Content="Manual"/>
+                            <ComboBoxItem Content="Daily"/>
+                            <ComboBoxItem Content="Weekly"/>
+                            <ComboBoxItem Content="Monthly"/>
+                        </ComboBox>
+                    </Border>
+                </StackPanel>
+            </Border>
+        </Grid>
+    </Grid>
+</UserControl>

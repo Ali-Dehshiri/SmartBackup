@@ -1,0 +1,45 @@
+# Build outputs
+bin/
+obj/
+
+# NuGet packages
+packages/
+
+# User-specific files
+*.suo
+*.user
+*.userosscache
+*.sln.docstats
+
+# Visual Studio
+.vs/
+*.ncb
+*.opendb
+*.opensdf
+*.sdf
+*.cachefile
+*.VC.db
+*.VC.VC.opendb
+
+# Resharper
+_ReSharper*/
+*.[Rr]e[Ss]harper
+*.DotSettings.user
+
+# Windows
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+# macOS
+.DS_Store
+
+# Backup files
+*.bak
+*.tmp
+
+# Logs
+*.log
+
+# Settings (keep templates, ignore user-specific)
+# %LocalAppData%\SmartBackup\ is runtime data, not source

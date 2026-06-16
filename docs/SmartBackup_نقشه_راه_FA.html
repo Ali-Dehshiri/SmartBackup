@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<title>SmartBackup - نقشه راه پروژه</title>
+<style>
+@page{size:A4;margin:12mm}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'B Nazanin','Tahoma',sans-serif;color:#2D2D44;background:#fff;direction:rtl}
+.cover{page-break-after:always;min-height:100vh;background:linear-gradient(135deg,#1a1a2e 0%,#16213e 50%,#0f3460 100%);display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;color:#fff;position:relative;overflow:hidden}
+.cover::before{content:'';position:absolute;width:600px;height:600px;border-radius:50%;background:radial-gradient(circle,rgba(255,107,157,0.3),transparent 70%);top:-200px;left:-200px}
+.cover::after{content:'';position:absolute;width:400px;height:400px;border-radius:50%;background:radial-gradient(circle,rgba(192,132,252,0.3),transparent 70%);bottom:-100px;right:-100px}
+.cover h1{font-size:64px;background:linear-gradient(135deg,#FF6B9D,#C084FC,#FF6B9D);-webkit-background-clip:text;-webkit-text-fill-color:transparent;margin-bottom:10px;z-index:1}
+.cover .tagline{font-size:22px;color:#C4B5FD;margin-bottom:40px;z-index:1}
+.cover .line{width:300px;height:4px;background:linear-gradient(90deg,#FF6B9D,#C084FC,#FF6B9D);border-radius:2px;margin:0 auto 30px;z-index:1}
+.cover .meta{font-size:14px;color:#8888AA;z-index:1}
+.cover .flower{font-size:80px;z-index:1;margin-bottom:20px}
+.cover .badge-row{display:flex;gap:12px;margin-top:20px;z-index:1}
+.cover .badge{background:rgba(255,255,255,0.1);border:1px solid rgba(255,255,255,0.2);border-radius:20px;padding:8px 20px;font-size:12px;color:#C4B5FD}
+.content{max-width:900px;margin:0 auto;padding:30px 40px;direction:rtl}
+.page{page-break-before:always}
+h1{font-size:36px;color:#4A1942;margin:35px 0 20px;position:relative;padding-bottom:12px}
+h1::after{content:'';position:absolute;bottom:0;right:0;width:80px;height:4px;background:linear-gradient(90deg,#FF6B9D,#C084FC);border-radius:2px}
+h2{font-size:24px;color:#7C3AED;margin:28px 0 12px}
+.timeline{position:relative;padding:20px 0}
+.timeline::before{content:'';position:absolute;right:30px;top:0;bottom:0;width:3px;background:linear-gradient(180deg,#FF6B9D,#C084FC,#22C55E,#FB923C);border-radius:2px}
+.timeline-item{position:relative;margin-bottom:30px;padding-right:70px}
+.timeline-item::before{content:'';position:absolute;right:20px;top:5px;width:22px;height:22px;border-radius:50%;border:3px solid #FF6B9D;background:#fff;z-index:1}
+.timeline-item.done::before{background:#22C55E;border-color:#22C55E}
+.timeline-item.active::before{background:#FF6B9D;border-color:#FF6B9D;box-shadow:0 0 0 6px rgba(255,107,157,0.3)}
+.timeline-date{font-size:12px;color:#C084FC;font-weight:bold;margin-bottom:4px}
+.timeline-title{font-size:18px;color:#4A1942;font-weight:bold;margin-bottom:6px}
+.timeline-desc{font-size:13px;color:#6B7280;line-height:1.8}
+.timeline-tags{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}
+.tag{display:inline-block;padding:3px 10px;border-radius:12px;font-size:10px;font-weight:bold}
+.tag-done{background:#DCFCE7;color:#166534}
+.tag-tech{background:#FEF3C7;color:#92400E}
+.card-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:20px 0}
+.card{background:linear-gradient(135deg,#FDF2F8,#FCE7F3);border-radius:16px;padding:20px;text-align:center;border:1px solid rgba(255,107,157,0.1)}
+.card .icon{font-size:40px;margin-bottom:10px}
+.card .title{font-size:16px;font-weight:bold;color:#4A1942;margin-bottom:6px}
+.card .value{font-size:28px;font-weight:bold;background:linear-gradient(135deg,#FF6B9D,#C084FC);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.card .label{font-size:11px;color:#C4B5FD;margin-top:4px}
+.stat-row{display:flex;gap:16px;margin:20px 0}
+.stat-box{flex:1;background:#fff;border-radius:14px;padding:18px;text-align:center;border:1px solid #F3E8FF;box-shadow:0 4px 15px rgba(0,0,0,0.03)}
+.stat-box .num{font-size:32px;font-weight:bold;background:linear-gradient(135deg,#FF6B9D,#C084FC);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.stat-box .txt{font-size:12px;color:#9CA3AF;margin-top:4px}
+.feature-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin:20px 0}
+.feature{display:flex;align-items:center;gap:12px;background:#FDF2F8;border-radius:12px;padding:14px}
+.feature .ficon{width:40px;height:40px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0}
+.feature .ftext{font-size:13px;color:#4A4A6A}
+.feature .ftitle{font-weight:bold;color:#4A1942;margin-bottom:2px}
+table{width:100%;border-collapse:collapse;margin:15px 0;font-size:13px;direction:rtl}
+th{background:linear-gradient(135deg,#FF6B9D,#C084FC);color:#fff;padding:10px 14px;text-align:right}
+td{padding:8px 14px;border-bottom:1px solid #F0F0F5;text-align:right}
+tr:nth-child(even){background:#FDF2F8}
+.milestone{background:linear-gradient(135deg,#FF6B9D,#C084FC);border-radius:16px;padding:24px;color:#fff;margin:20px 0;display:flex;align-items:center;gap:20px}
+.milestone .micon{font-size:50px;flex-shrink:0}
+.milestone .mtitle{font-size:22px;font-weight:bold}
+.milestone .mdesc{font-size:14px;opacity:0.9;margin-top:4px}
+.tech-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:20px 0}
+.tech{background:#fff;border-radius:12px;padding:16px;text-align:center;border:1px solid #F3E8FF}
+.tech .ticon{font-size:30px;margin-bottom:8px}
+.tech .tname{font-size:14px;font-weight:bold;color:#4A1942}
+.tech .tdesc{font-size:11px;color:#9CA3AF;margin-top:4px}
+.quote{background:#FDF2F8;border-right:4px solid #FF6B9D;border-radius:12px 0 0 12px;padding:16px 20px;margin:20px 0;font-style:italic;color:#7C3AED;font-size:14px;border-left:none}
+.quote .author{font-style:normal;font-weight:bold;color:#4A1942;margin-top:8px;font-size:12px}
+.divider{height:2px;background:linear-gradient(90deg,transparent,#FF6B9D,#C084FC,transparent);margin:30px 0;border-radius:1px}
+.footer{text-align:center;padding:30px;color:#C4B5FD;font-size:11px;border-top:1px solid #F0F0F5;margin-top:40px}
+.footer .flower{font-size:30px}
+</style>
+</head>
+<body>
+
+<!-- جلد -->
+<div class="cover">
+<div class="flower">&#x273F;</div>
+<h1>SmartBackup</h1>
+<div class="line"></div>
+<div class="tagline">بازیابی هوشمند و خودکار</div>
+<div class="meta">نقشه راه کامل پروژه — از ایده تا محصول</div>
+<div class="badge-row">
+<div class="badge">&#x1F4C5; ژوئن ۲۰۲۶</div>
+<div class="badge">&#x1F4BB; .NET Framework 4.7.2</div>
+<div class="badge">&#x1F3A8; قالب Bloom</div>
+<div class="badge">&#x1F310; دوزبانه EN/FA</div>
+</div>
+<div class="meta" style="margin-top:40px">توسعه‌دهنده: علی دهشیری پاریز</div>
+</div>
+
+<div class="content">
+
+<!-- صفحه ۱: چشم‌انداز -->
+<div class="page"></div>
+<h1>&#x1F3AF; چشم‌انداز</h1>
+
+<div class="quote">
+"ایده ساده بود: پشتیبان‌گیری کامل سیستم با یک کلیک که همه چیز را ثبت می‌کند — فایل‌ها، درایورها، تنظیمات سیستم، داده‌های مرورگر و فعال‌سازی ویندوز — تا بتوانید دیسک را پاک کرده و همه چیز را از یک پشتیبان بازیابی کنید."
+<div class="author">— علی دهشیری پاریز، ژوئن ۲۰۲۶</div>
+</div>
+
+<h2>مسئله‌ای که حل کردیم</h2>
+<p>هنگام نصب مجدد ویندوز، کاربران همه چیز را از دست می‌دهند: فایل‌ها، درایورها، رمزهای وای‌فای، نشانک‌های مرورگر، رمزهای ذخیره شده، تنظیمات سیستم و حتی فعال‌سازی ویندوز. SmartBackup این مشکل را حل می‌کند.</p>
+
+<div class="card-grid">
+<div class="card">
+<div class="icon">&#x1F4E6;</div>
+<div class="title">فایل‌ها</div>
+<div class="value">۲۵+</div>
+<div class="label">دسته پشتیبان</div>
+</div>
+<div class="card">
+<div class="icon">&#x1F50C;</div>
+<div class="title">درایورها</div>
+<div class="value">۶</div>
+<div class="label">روش پشتیبان</div>
+</div>
+<div class="card">
+<div class="icon">&#x1F310;</div>
+<div class="title">آنلاین</div>
+<div class="value">SSH</div>
+<div class="label">پشتیبان سرور</div>
+</div>
+</div>
+
+<div class="divider"></div>
+
+<!-- صفحه ۲: زمان‌بندی -->
+<h1>&#x1F4C5; زمان‌بندی پروژه</h1>
+
+<div class="timeline">
+<div class="timeline-item done">
+<div class="timeline-date">۱۵ ژوئن ۲۰۲۶ — روز اول</div>
+<div class="timeline-title">&#x1F680; شروع پروژه</div>
+<div class="timeline-desc">ایجاد برنامه WPF با .NET Framework 4.7.2. ساختار پروژه: Models, Services, ViewModels, Views. قالب Bloom (صورتی/بنفش) اعمال شد.</div>
+<div class="timeline-tags">
+<span class="tag tag-done">&#x2714; تکمیل</span>
+<span class="tag tag-tech">WPF</span>
+<span class="tag tag-tech">C# 7.3</span>
+</div>
+</div>
+
+<div class="timeline-item done">
+<div class="timeline-date">۱۵ ژوئن ۲۰۲۶ — روز اول</div>
+<div class="timeline-title">&#x1F3A8; طراحی رابط کاربری</div>
+<div class="timeline-desc">قالب Bloom ایجاد شد: گرادیان صورتی/بنفش، گوشه‌های گرد، سایه‌های نرم، نماد گل. ۸ آیتم ناوبری، داشبورد با کارت‌های آمار.</div>
+<div class="timeline-tags">
+<span class="tag tag-done">&#x2714; تکمیل</span>
+<span class="tag tag-tech">XAML</span>
+<span class="tag tag-tech">Styles</span>
+</div>
+</div>
+
+<div class="timeline-item done">
+<div class="timeline-date">۱۵ ژوئن ۲۰۲۶ — روز اول</div>
+<div class="timeline-title">&#x1F4E6; موتور اصلی پشتیبان</div>
+<div class="timeline-desc">BackupService با ۲۵+ دسته‌بندی ساخته شد. کپی فایل با ردیابی پیشرفت. بررسی فضای دیسک. تأیید پشتیبان.</div>
+<div class="timeline-tags">
+<span class="tag tag-done">&#x2714; تکمیل</span>
+<span class="tag tag-tech">BackupService</span>
+</div>
+</div>
+
+<div class="timeline-item done">
+<div class="timeline-date">۱۵ ژوئن ۲۰۲۶ — روز اول</div>
+<div class="timeline-title">&#x1F50C; پشتیبان درایور (۶ روش)</div>
+<div class="timeline-desc">PnPUtil، DISM، FileRepository، فایل‌های INF، درایورهای System32، رجیستری. اسکریپت بازیابی خودکار.</div>
+<div class="timeline-tags">
+<span class="tag tag-done">&#x2714; تکمیل</span>
+<span class="tag tag-tech">ارتقا مدیریت</span>
+</div>
+</div>
+
+<div class="timeline-item done">
+<div class="timeline-date">۱۶ ژوئن ۲۰۲۶ — روز دوم</div>
+<div class="timeline-title">&#x1F4BB; صفحه پیشرفت تمام صفحه</div>
+<div class="timeline-desc">نمایش درصد بزرگ، انیمیشن حلقه چرخش، سرعت/زمان باقیمانده/تعداد فایل زنده. ردیابی نام مشتری و دستگاه.</div>
+<div class="timeline-tags">
+<span class="tag tag-done">&#x2714; تکمیل</span>
+<span class="tag tag-tech">انیمیشن‌ها</span>
+</div>
+</div>
+
+<div class="timeline-item done">
+<div class="timeline-date">۱۶ ژوئن ۲۰۲۶ — روز دوم</div>
+<div class="timeline-title">&#x1F310; سرور آنلاین (SSH/SFTP)</div>
+<div class="timeline-desc">یکپارچه‌سازی SSH.NET. اتصال به سرور لینوکس، فشرده‌سازی و آپلود، لیست/حذف پشتیبان‌ها.</div>
+<div class="timeline-tags">
+<span class="tag tag-done">&#x2714; تکمیل</span>
+<span class="tag tag-tech">SSH.NET</span>
+</div>
+</div>
+
+<div class="timeline-item done">
+<div class="timeline-date">۱۶ ژوئن ۲۰۲۶ — روز دوم</div>
+<div class="timeline-title">&#x1F4AC; زبان انگلیسی/فارسی</div>
+<div class="timeline-desc">۲۰۰+ ترجمه. پشتیبانی چیدمان RTL. دکمه تغییر زبان. ذخیره ترجیح زبان.</div>
+<div class="timeline-tags">
+<span class="tag tag-done">&#x2714; تکمیل</span>
+<span class="tag tag-tech">بومی‌سازی</span>
+</div>
+</div>
+
+<div class="timeline-item done">
+<div class="timeline-date">۱۶ ژوئن ۲۰۲۶ — روز دوم</div>
+<div class="timeline-title">&#x1F511; رمزهای مرورگر و فعال‌سازی ویندوز</div>
+<div class="timeline-desc">پشتیبان داده‌های لاگین Chrome/Edge/Firefox. استخراج کلید محصول، نسخه، لایسنس ویندوز.</div>
+<div class="timeline-tags">
+<span class="tag tag-done">&#x2714; تکمیل</span>
+<span class="tag tag-tech">BrowserBackupService</span>
+</div>
+</div>
+
+<div class="timeline-item done">
+<div class="timeline-date">۱۶ ژوئن ۲۰۲۶ — روز دوم</div>
+<div class="timeline-title">&#x1F4DD; مستندات کامل</div>
+<div class="timeline-desc">README, CHANGELOG, ARCHITECTURE, FEATURES, INSTALL, API. نسخه‌های انگلیسی و فارسی.</div>
+<div class="timeline-tags">
+<span class="tag tag-done">&#x2714; تکمیل</span>
+<span class="tag tag-tech">Markdown</span>
+</div>
+</div>
+</div>
+
+<div class="divider"></div>
+
+<!-- صفحه ۳: معماری -->
+<div class="page"></div>
+<h1>&#x1F3D7; معماری</h1>
+
+<div class="milestone">
+<div class="micon">&#x1F9E9;</div>
+<div>
+<div class="mtitle">الگوی MVVM</div>
+<div class="mdesc">معماری Model-View-ViewModel با لایه سرویس برای جداسازی تمیز نگرانی‌ها</div>
+</div>
+</div>
+
+<h2>ساختار پروژه</h2>
+<table>
+<tr><th>لایه</th><th>فایل‌ها</th><th>هدف</th></tr>
+<tr><td>&#x1F4E6; Models</td><td>۳</td><td>BackupJob, BackupHistory, AppSettings</td></tr>
+<tr><td>&#x2699; Services</td><td>۱۰</td><td>پشتیبان، SSH، تاریخچه، زبان، تأیید، مرورگر و غیره</td></tr>
+<tr><td>&#x1F9E1; ViewModels</td><td>۳</td><td>BaseVM, MainVM, DashboardVM</td></tr>
+<tr><td>&#x1F3A8; Views</td><td>۱۰</td><td>تمام صفحات XAML + دیالوگ‌ها</td></tr>
+<tr><td>&#x1F527; Converters</td><td>۱</td><td>BoolToVisibility</td></tr>
+<tr><td>&#x1F3A8; Resources</td><td>۱</td><td>قالب Bloom</td></tr>
+</table>
+
+<h2>معماری سرویس‌ها</h2>
+<div class="feature-grid">
+<div class="feature">
+<div class="ficon" style="background:linear-gradient(135deg,#FF6B9D,#C084FC);color:#fff">&#x2699;</div>
+<div><div class="ftitle">BackupService</div><div class="ftext">موتور اصلی — بیش از ۱۲۰۰ خط</div></div>
+</div>
+<div class="feature">
+<div class="ficon" style="background:linear-gradient(135deg,#22C55E,#16A34A);color:#fff">&#x1F310;</div>
+<div><div class="ftitle">SshService</div><div class="ftext">عملیات SSH/SFTP</div></div>
+</div>
+<div class="feature">
+<div class="ficon" style="background:linear-gradient(135deg,#FB923C,#F59E0B);color:#fff">&#x1F4DC;</div>
+<div><div class="ftitle">HistoryService</div><div class="ftext">ذخیره‌سازی مبتنی بر CSV</div></div>
+</div>
+<div class="feature">
+<div class="ficon" style="background:linear-gradient(135deg,#C084FC,#A855F7);color:#fff">&#x1F4AC;</div>
+<div><div class="ftitle">LanguageService</div><div class="ftext">ترجمه‌های EN/FA</div></div>
+</div>
+<div class="feature">
+<div class="ficon" style="background:linear-gradient(135deg,#FF6B9D,#FB7185);color:#fff">&#x2705;</div>
+<div><div class="ftitle">BackupVerifier</div><div class="ftext">یکپارچگی + بررسی دیسک</div></div>
+</div>
+<div class="feature">
+<div class="ficon" style="background:linear-gradient(135deg,#22C55E,#4ADE80);color:#fff">&#x1F511;</div>
+<div><div class="ftitle">BrowserBackup</div><div class="ftext">Chrome/Edge/Firefox</div></div>
+</div>
+<div class="feature">
+<div class="ficon" style="background:linear-gradient(135deg,#F59E0B,#EAB308);color:#fff">&#x1F4BB;</div>
+<div><div class="ftitle">WindowsInfo</div><div class="ftext">کلید محصول + لایسنس</div></div>
+</div>
+<div class="feature">
+<div class="ficon" style="background:linear-gradient(135deg,#3B82F6,#2563EB);color:#fff">&#x1F50C;</div>
+<div><div class="ftitle">DriveHelper</div><div class="ftext">تشخیص خودکار بهترین درایو</div></div>
+</div>
+</div>
+
+<div class="divider"></div>
+
+<!-- صفحه ۴: ویژگی‌ها -->
+<div class="page"></div>
+<h1>&#x2728; نمایش ویژگی‌ها</h1>
+
+<div class="stat-row">
+<div class="stat-box">
+<div class="num">۲۵+</div>
+<div class="txt">دسته پشتیبان</div>
+</div>
+<div class="stat-box">
+<div class="num">۶</div>
+<div class="txt">روش درایور</div>
+</div>
+<div class="stat-box">
+<div class="num">۲۰۰+</div>
+<div class="txt">ترجمه</div>
+</div>
+<div class="stat-box">
+<div class="num">۲</div>
+<div class="txt">زبان</div>
+</div>
+</div>
+
+<h2>دسته‌بندی‌های پشتیبان</h2>
+<div class="feature-grid">
+<div class="feature">
+<div class="ficon" style="background:#FDF2F8;color:#FF6B9D">&#x1F4C4;</div>
+<div><div class="ftitle">پوشه‌های کاربر</div><div class="ftext">اسناد، تصاویر، موسیقی، ویدیوها، میز کار، دانلودها + ۶ مورد دیگر</div></div>
+</div>
+<div class="feature">
+<div class="ficon" style="background:#F5F3FF;color:#C084FC">&#x1F50C;</div>
+<div><div class="ftitle">درایورها</div><div class="ftext">GPU، شبکه، بلوتوث، صدا، ذخیره‌سازی، USB — همه درایورها</div></div>
+</div>
+<div class="feature">
+<div class="ficon" style="background:#FFF7ED;color:#FB923C">&#x1F4F6;</div>
+<div><div class="ftitle">پروفایل‌های وای‌فای</div><div class="ftext">تمام شبکه‌های وای‌فای + رمزهای عبور</div></div>
+</div>
+<div class="feature">
+<div class="ficon" style="background:#F0FDF4;color:#22C55E">&#x1F4BB;</div>
+<div><div class="ftitle">اطلاعات سیستم</div><div class="ftext">IP، دیسک‌ها، فایروال، متغیرهای محیطی</div></div>
+</div>
+<div class="feature">
+<div class="ficon" style="background:#FDF2F8;color:#FF6B9D">&#x1F511;</div>
+<div><div class="ftitle">رجیستری</div><div class="ftext">HKCU، HKLM\SOFTWARE، SYSTEM، SAM، SECURITY</div></div>
+</div>
+<div class="feature">
+<div class="ficon" style="background:#F5F3FF;color:#C084FC">&#x1F524;</div>
+<div><div class="ftitle">فونت‌ها</div><div class="ftext">فونت‌های سیستم + لیست رجیستری</div></div>
+</div>
+<div class="feature">
+<div class="ficon" style="background:#FFF7ED;color:#FB923C">&#x1F4E6;</div>
+<div><div class="ftitle">برنامه‌های نصب شده</div><div class="ftext">لیست WMI، رجیستری، برنامه‌های راه‌اندازی</div></div>
+</div>
+<div class="feature">
+<div class="ficon" style="background:#F0FDF4;color:#22C55E">&#x1F510;</div>
+<div><div class="ftitle">داده‌های مرورگر</div><div class="ftext">Chrome، Edge، Firefox رمزها + کوکی‌ها</div></div>
+</div>
+<div class="feature">
+<div class="ficon" style="background:#FDF2F8;color:#FF6B9D">&#x1F11E;</div>
+<div><div class="ftitle">فعال‌سازی ویندوز</div><div class="ftext">کلید محصول، نسخه، لایسنس، منیفیست</div></div>
+</div>
+<div class="feature">
+<div class="ficon" style="background:#F5F3FF;color:#C084FC">&#x1F310;</div>
+<div><div class="ftitle">سرور آنلاین</div><div class="ftext">پشتیبان SSH/SFTP به سرور لینوکس</div></div>
+</div>
+<div class="feature">
+<div class="ficon" style="background:#FFF7ED;color:#FB923C">&#x1F4E1;</div>
+<div><div class="ftitle">پشتیبان شبکه</div><div class="ftext">پوشه‌های اشتراکی NAS/SMB</div></div>
+</div>
+<div class="feature">
+<div class="ficon" style="background:#F0FDF4;color:#22C55E">&#x2714;</div>
+<div><div class="ftitle">بازیابی سیستم</div><div class="ftext">ایجاد نقطه بازیابی ویندوز</div></div>
+</div>
+</div>
+
+<div class="divider"></div>
+
+<!-- صفحه ۵: فناوری -->
+<div class="page"></div>
+<h1>&#x1F527; فناوری‌ها</h1>
+
+<div class="tech-grid">
+<div class="tech">
+<div class="ticon">&#x1F4E6;</div>
+<div class="tname">.NET 4.7.2</div>
+<div class="tdesc">Runtime</div>
+</div>
+<div class="tech">
+<div class="ticon">&#x1F3A8;</div>
+<div class="tname">WPF</div>
+<div class="tdesc">چارچوب رابط کاربری</div>
+</div>
+<div class="tech">
+<div class="ticon">&#x2726;</div>
+<div class="tname">C# 7.3</div>
+<div class="tdesc">زبان برنامه‌نویسی</div>
+</div>
+<div class="tech">
+<div class="ticon">&#x1F4DC;</div>
+<div class="tname">XAML</div>
+<div class="tdesc">نشانه‌گذاری رابط کاربری</div>
+</div>
+<div class="tech">
+<div class="ticon">&#x1F310;</div>
+<div class="tname">SSH.NET</div>
+<div class="tdesc">SSH/SFTP</div>
+</div>
+<div class="tech">
+<div class="ticon">&#x1F4BE;</div>
+<div class="tname">CSV</div>
+<div class="tdesc">ذخیره‌سازی تاریخچه</div>
+</div>
+<div class="tech">
+<div class="ticon">&#x1F4AC;</div>
+<div class="tname">Dictionary</div>
+<div class="tdesc">ترجمه‌ها</div>
+</div>
+<div class="tech">
+<div class="ticon">&#x2699;</div>
+<div class="tname">Process</div>
+<div class="tdesc">دستورات سیستم</div>
+</div>
+</div>
+
+<h2>آمار کد</h2>
+<div class="stat-row">
+<div class="stat-box">
+<div class="num">۲۹</div>
+<div class="txt">فایل C#</div>
+</div>
+<div class="stat-box">
+<div class="num">۱۵</div>
+<div class="txt">فایل XAML</div>
+</div>
+<div class="stat-box">
+<div class="num">۵,۰۰۰+</div>
+<div class="txt">خط کد</div>
+</div>
+<div class="stat-box">
+<div class="num">۸</div>
+<div class="txt">سرویس</div>
+</div>
+</div>
+
+<div class="divider"></div>
+
+<!-- صفحه ۶: طراحی -->
+<div class="page"></div>
+<h1>&#x1F3A8; طراحی رابط کاربری</h1>
+
+<div class="milestone">
+<div class="micon">&#x1F33C;</div>
+<div>
+<div class="mtitle">قالب Bloom</div>
+<div class="mdesc">قالب سفارشی صورتی/بنفش گرادیانی برای زیبایی، مدرنیته و حرفه‌ای بودن</div>
+</div>
+</div>
+
+<h2>پالت رنگ</h2>
+<table>
+<tr><th>رنگ</th><th>کد</th><th>کاربرد</th></tr>
+<tr><td style="background:#FF6B9D;color:#fff;padding:4px 12px;border-radius:6px">صورتی اصلی</td><td>#FF6B9D</td><td>دکمه‌ها، لهجه‌ها، حالت‌های فعال</td></tr>
+<tr><td style="background:#C084FC;color:#fff;padding:4px 12px;border-radius:6px">بنفش</td><td>#C084FC</td><td>لهجه ثانویه، آیکون‌ها</td></tr>
+<tr><td style="background:#FB7185;color:#fff;padding:4px 12px;border-radius:6px">رز</td><td>#FB7185</td><td>برجسته‌ها، نشان‌ها</td></tr>
+<tr><td style="background:#4A1942;color:#fff;padding:4px 12px;border-radius:6px">تیره</td><td>#4A1942</td><td>متن اصلی</td></tr>
+<tr><td style="background:#FDF2F8;border:1px solid #eee;padding:4px 12px;border-radius:6px">پس‌زمینه</td><td>#FDF2F8</td><td>پس‌زمینه صفحه</td></tr>
+</table>
+
+<h2>انیمیشن‌ها</h2>
+<table>
+<tr><th>انیمیشن</th><th>مدت</th><th>محرک</th></tr>
+<tr><td>&#x2728; محو شدن پنجره</td><td>۶۰۰ms</td><td>راه‌اندازی</td></tr>
+<tr><td>&#x1F504; انتقال صفحه</td><td>۳۰۰ms</td><td>ناوبری</td></tr>
+<tr><td>&#x1F500; چرخش Spinner</td><td>پیوسته</td><td>حین پشتیبان</td></tr>
+<tr><td>&#x1F389; پرش تکمیل</td><td>۳۰۰ms</td><td>پایان پشتیبان</td></tr>
+<tr><td>&#x1F448; محو شدن دیالوگ</td><td>۴۰۰ms</td><td>پنجره مشتری</td></tr>
+</table>
+
+<h2>عناصر رابط کاربری</h2>
+<div class="feature-grid">
+<div class="feature">
+<div class="ficon" style="background:linear-gradient(135deg,#FF6B9D,#C084FC);color:#fff">&#x1F4CA;</div>
+<div><div class="ftitle">داشبورد</div><div class="ftext">کارت‌های آمار، لیست شغل‌ها، نمای کلی ذخیره‌سازی</div></div>
+</div>
+<div class="feature">
+<div class="ficon" style="background:linear-gradient(135deg,#FF6B9D,#C084FC);color:#fff">&#x1F504;</div>
+<div><div class="ftitle">صفحه پیشرفت</div><div class="ftext">تمام صفحه با Spinner، ETA، سرعت</div></div>
+</div>
+<div class="feature">
+<div class="ficon" style="background:linear-gradient(135deg,#FF6B9D,#C084FC);color:#fff">&#x1F4DD;</div>
+<div><div class="ftitle">دیالوگ مشتری</div><div class="ftext">نام + دستگاه قبل از پشتیبان</div></div>
+</div>
+<div class="feature">
+<div class="ficon" style="background:linear-gradient(135deg,#FF6B9D,#C084FC);color:#fff">&#x1F4AC;</div>
+<div><div class="ftitle">تغییر زبان</div><div class="ftext">EN/FA با چیدمان RTL</div></div>
+</div>
+</div>
+
+<div class="divider"></div>
+
+<!-- صفحه ۷: دستاوردها -->
+<div class="page"></div>
+<h1>&#x1F3C6; دستاوردها</h1>
+
+<div class="stat-row">
+<div class="stat-box" style="border:2px solid #22C55E">
+<div class="num" style="color:#22C55E;-webkit-text-fill-color:#22C55E">&#x2714;</div>
+<div class="txt">۲۵+ دسته پشتیبان</div>
+</div>
+<div class="stat-box" style="border:2px solid #22C55E">
+<div class="num" style="color:#22C55E;-webkit-text-fill-color:#22C55E">&#x2714;</div>
+<div class="txt">پشتیبان ۶ روشی درایور</div>
+</div>
+<div class="stat-box" style="border:2px solid #22C55E">
+<div class="num" style="color:#22C55E;-webkit-text-fill-color:#22C55E">&#x2714;</div>
+<div class="txt">پشتیبان رمز مرورگر</div>
+</div>
+</div>
+
+<div class="stat-row">
+<div class="stat-box" style="border:2px solid #22C55E">
+<div class="num" style="color:#22C55E;-webkit-text-fill-color:#22C55E">&#x2714;</div>
+<div class="txt">سرور آنلاین (SSH)</div>
+</div>
+<div class="stat-box" style="border:2px solid #22C55E">
+<div class="num" style="color:#22C55E;-webkit-text-fill-color:#22C55E">&#x2714;</div>
+<div class="txt">انگلیسی/فارسی RTL</div>
+</div>
+<div class="stat-box" style="border:2px solid #22C55E">
+<div class="num" style="color:#22C55E;-webkit-text-fill-color:#22C55E">&#x2714;</div>
+<div class="txt">پیشرفت زنده + ETA</div>
+</div>
+</div>
+
+<div class="quote" style="margin-top:30px">
+"SmartBackup فقط یک ابزار پشتیبان نیست — یک راه‌حل کامل بازیابی سیستم است که همه چیزی که برای بازیابی زندگی دیجیتال خود نیاز دارید را ثبت می‌کند."
+<div class="author">— خلاصه پروژه</div>
+</div>
+
+<h2>چه چیزی آن را خاص می‌کند</h2>
+<div class="feature-grid">
+<div class="feature">
+<div class="ficon" style="background:#FDF2F8;color:#FF6B9D">&#x2B50;</div>
+<div><div class="ftitle">پشتیبان‌گیری با یک کلیک</div><div class="ftext">دسته‌ها را انتخاب کنید، شروع را بزنید، تمام</div></div>
+</div>
+<div class="feature">
+<div class="ficon" style="background:#F5F3FF;color:#C084FC">&#x1F4AA;</div>
+<div><div class="ftitle">درایورهای جامع</div><div class="ftext">۶ روش برای ثبت تمام درایورها</div></div>
+</div>
+<div class="feature">
+<div class="ficon" style="background:#FFF7ED;color:#FB923C">&#x1F310;</div>
+<div><div class="ftitle">آماده ابری</div><div class="ftext">پشتیبان SSH/SFTP + شبکه</div></div>
+</div>
+<div class="feature">
+<div class="ficon" style="background:#F0FDF4;color:#22C55E">&#x1F4AC;</div>
+<div><div class="ftitle">دو زبانه</div><div class="ftext">انگلیسی/فارسی با پشتیبانی RTL کامل</div></div>
+</div>
+</div>
+
+<div class="footer">
+<div class="flower">&#x273F;</div>
+SmartBackup v1.0.0 — بازیابی هوشمند و خودکار<br>
+نقشه راه پروژه — از ایده تا محصول<br>
+توسعه‌دهنده: علی دهشیری پاریز | ژوئن ۲۰۲۶
+</div>
+
+</div>
+</body>
+</html>

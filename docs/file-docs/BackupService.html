@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>BackupService.cs - Code Documentation</title>
+<style>
+@page{size:A4;margin:18mm}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Segoe UI',monospace;color:#2D2D44;line-height:1.7;background:#fff}
+.cover{page-break-after:always;display:flex;flex-direction:column;justify-content:center;align-items:center;min-height:100vh;background:linear-gradient(135deg,#FDF2F8,#EDE9FE 50%,#FCE7F3);text-align:center;padding:40px}
+.cover h1{font-size:36px;background:linear-gradient(135deg,#FF6B9D,#C084FC);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.cover .sub{font-size:18px;color:#7C3AED;margin:10px 0 30px}
+.cover .flower{font-size:50px;margin-bottom:15px}
+.content{max-width:820px;margin:0 auto;padding:30px 40px}
+h1{font-size:26px;color:#4A1942;margin:30px 0 12px;padding-bottom:6px;border-bottom:2px solid #FF6B9D}
+h2{font-size:20px;color:#7C3AED;margin:22px 0 10px}
+h3{font-size:16px;color:#FF6B9D;margin:16px 0 8px}
+p{margin:6px 0;color:#4A4A6A;font-size:13px}
+pre{background:#1e1e2e;color:#cdd6f4;padding:16px;border-radius:10px;font-size:12px;overflow-x:auto;margin:10px 0;line-height:1.5}
+.code-hl{color:#89b4fa}.code-str{color:#a6e3a1}.code-cm{color:#6c7086}.code-kw{color:#cba6f7}.code-num{color:#fab387}
+table{width:100%;border-collapse:collapse;margin:12px 0;font-size:12px}
+th{background:linear-gradient(135deg,#FF6B9D,#C084FC);color:#fff;padding:8px 12px;text-align:left}
+td{padding:6px 12px;border-bottom:1px solid #F0F0F5}
+tr:nth-child(even){background:#FDF2F8}
+.card{background:#FDF2F8;border-radius:12px;padding:14px;margin:10px 0;border-left:4px solid #FF6B9D}
+.card h3{margin:0 0 4px;font-size:14px}
+.footer{text-align:center;margin-top:30px;padding:15px;color:#C4B5FD;font-size:10px;border-top:1px solid #F0F0F5}
+.page{page-break-before:always}
+.badge{display:inline-block;background:#FF6B9D;color:#fff;padding:2px 8px;border-radius:8px;font-size:10px;font-weight:bold}
+</style>
+</head>
+<body>
+
+<div class="cover">
+<div class="flower">&#x273F;</div>
+<h1>BackupService.cs</h1>
+<div class="sub">Core Backup Engine — 1,200+ Lines</div>
+<p style="color:#C4B5FD">The heart of SmartBackup — handles all backup operations</p>
+</div>
+
+<div class="content">
+
+<h1>File Overview</h1>
+<div class="card">
+<h3>Purpose</h3>
+<p>BackupService is the core engine that handles all backup operations. It copies files, exports drivers, backs up browser passwords, Windows activation info, and manages the entire backup lifecycle.</p>
+</div>
+
+<table>
+<tr><th>Component</th><th>Lines</th><th>Purpose</th></tr>
+<tr><td>StartBackupAsync</td><td>~250</td><td>Main backup method — orchestrates everything</td></tr>
+<tr><td>BackupUserFolderAsync</td><td>~50</td><td>Copies a single user folder with progress</td></tr>
+<tr><td>CopyDirectoryWithProgress</td><td>~40</td><td>Recursive copy with progress events</td></tr>
+<tr><td>BackupDriversAsync</td><td>~120</td><td>6-method driver backup</td></tr>
+<tr><td>BackupWindowsActivationAsync</td><td>~60</td><td>Product key + license backup</td></tr>
+<tr><td>BackupBookmarksAsync</td><td>~40</td><td>Browser bookmarks backup</td></tr>
+<tr><td>CountFolder</td><td>~25</td><td>Count files before backup</td></tr>
+<tr><td>Helper methods</td><td>~100</td><td>Process runners, formatting</td></tr>
+</table>
+
+<h1>Key Methods Explained</h1>
+
+<h2>1. StartBackupAsync (Main Entry Point)</h2>
+<p>This is the main method that orchestrates the entire backup process.</p>
+
+<pre><span class="code-kw">public async</span> Task&lt;BackupHistory&gt; <span class="code-hl">StartBackupAsync</span>(BackupJob job)
+{
+    <span class="code-cm">// Step 1: Create progress tracker</span>
+    <span class="code-kw">var</span> progress = <span class="code-kw">new</span> BackupProgress();
+    
+    <span class="code-cm">// Step 2: Count all files first (for accurate progress)</span>
+    <span class="code-kw">await</span> Task.Run(() =&gt; {
+        <span class="code-cm">// Scans each selected folder to count files</span>
+        <span class="code-cm">// Sets progress.TotalFiles and progress.TotalBytes</span>
+    });
+    
+    <span class="code-cm">// Step 3: Create backup folder with timestamp</span>
+    <span class="code-kw">var</span> backupFolder = Path.Combine(
+        job.DestinationPath, 
+        $"{job.Name}_{DateTime.Now:yyyyMMdd_HHmmss}"
+    );
+    
+    <span class="code-cm">// Step 4: Process each category</span>
+    <span class="code-kw">if</span> (categories.HasFlag(BackupCategories.Documents))
+    {
+        progress.CurrentCategory = "Documents";
+        ProgressChanged?.Invoke(progress);  <span class="code-cm">// Update UI</span>
+        <span class="code-kw">var</span> r = <span class="code-kw">await</span> BackupUserFolderAsync(...);
+        totalFiles += r.Files;
+    }
+    
+    <span class="code-cm">// Step 5: Backup browser passwords</span>
+    <span class="code-kw">var</span> browserResult = <span class="code-kw">await</span> browserService.BackupChromePasswordsAsync(...);
+    
+    <span class="code-cm">// Step 6: Backup Windows activation</span>
+    <span class="code-kw">var</span> winResult = <span class="code-kw">await</span> BackupWindowsActivationAsync(...);
+    
+    <span class="code-cm">// Step 7: Write backup log</span>
+    <span class="code-kw">await</span> WriteBackupLogAsync(backupFolder, logs);
+    
+    <span class="code-cm">// Step 8: Fire completion event</span>
+    BackupCompleted?.Invoke(history);
+}</pre>
+
+<h2>2. BackupUserFolderAsync</h2>
+<p>Copies a single user folder with progress tracking.</p>
+
+<pre><span class="code-kw">private async</span> Task&lt;BackupResult&gt; <span class="code-hl">BackupUserFolderAsync</span>(
+    <span class="code-kw">string</span> folderName, <span class="code-kw">string</span> backupRoot, 
+    BackupHistory history, BackupProgress progress)
+{
+    <span class="code-kw">var</span> destPath = Path.Combine(backupRoot, "UserFolders", folderName);
+    <span class="code-kw">var</span> sourcePath = GetSourcePathForFolder(folderName);
+    
+    <span class="code-cm">// Run copy on background thread</span>
+    <span class="code-kw">await</span> Task.Run(() =&gt; {
+        CopyDirectoryWithProgress(sourcePath, destPath, <span class="code-kw">ref</span> result, progress);
+    });
+    
+    <span class="code-kw">return</span> result;
+}</pre>
+
+<h2>3. CopyDirectoryWithProgress</h2>
+<p>Recursive directory copy that fires progress events every 5 files.</p>
+
+<pre><span class="code-kw">private void</span> <span class="code-hl">CopyDirectoryWithProgress</span>(
+    <span class="code-kw">string</span> sourceDir, <span class="code-kw">string</span> destDir, 
+    <span class="code-kw">ref</span> BackupResult result, BackupProgress progress)
+{
+    <span class="code-kw">int</span> fileCount = 0;
+    <span class="code-kw">foreach</span> (<span class="code-kw">var</span> file <span class="code-kw">in</span> Directory.GetFiles(sourceDir))
+    {
+        <span class="code-cm">// Check for cancellation</span>
+        <span class="code-kw">if</span> (_cts != null &amp;&amp; _cts.Token.IsCancellationRequested) <span class="code-kw">return</span>;
+        <span class="code-kw">if</span> (!_isRunning) <span class="code-kw">return</span>;
+        
+        <span class="code-kw">var</span> fi = <span class="code-kw">new</span> FileInfo(file);
+        <span class="code-cm">// Skip hidden files</span>
+        <span class="code-kw">if</span> ((fi.Attributes &amp; FileAttributes.Hidden) == FileAttributes.Hidden) <span class="code-kw">continue</span>;
+        
+        File.Copy(file, Path.Combine(destDir, fi.Name), <span class="code-kw">true</span>);
+        
+        <span class="code-cm">// Update progress</span>
+        progress.CurrentFileIndex++;
+        progress.CurrentBytes += fi.Length;
+        progress.CurrentFileName = Path.GetFileName(file);
+        
+        <span class="code-cm">// Fire progress event every 5 files</span>
+        fileCount++;
+        <span class="code-kw">if</span> (fileCount % 5 == 0)
+            ProgressChanged?.Invoke(progress);
+    }
+    
+    <span class="code-cm">// Recurse into subdirectories</span>
+    <span class="code-kw">foreach</span> (<span class="code-kw">var</span> dir <span class="code-kw">in</span> Directory.GetDirectories(sourceDir))
+    {
+        <span class="code-kw">var</span> di = <span class="code-kw">new</span> DirectoryInfo(dir);
+        <span class="code-kw">if</span> ((di.Attributes &amp; FileAttributes.Hidden) == FileAttributes.Hidden) <span class="code-kw">continue</span>;
+        <span class="code-kw">if</span> ((di.Attributes &amp; FileAttributes.System) == FileAttributes.System) <span class="code-kw">continue</span>;
+        CopyDirectoryWithProgress(dir, Path.Combine(destDir, di.Name), <span class="code-kw">ref</span> result, progress);
+    }
+}</pre>
+
+<h2>4. BackupDriversAsync</h2>
+<p>Uses 6 different methods to ensure ALL drivers are captured.</p>
+
+<pre><span class="code-kw">private async</span> Task&lt;BackupResult&gt; <span class="code-hl">BackupDriversAsync</span>(<span class="code-kw">string</span> backupRoot, BackupHistory history)
+{
+    <span class="code-cm">// Method 1: PnPUtil (admin elevation)</span>
+    <span class="code-kw">await</span> RunProcessAsAdminAsync("pnputil.exe", $"/export-driver * \"{destPath}\"");
+    
+    <span class="code-cm">// Method 2: DISM (fallback)</span>
+    <span class="code-kw">await</span> RunProcessAsAdminAsync("dism.exe", $"/online /export-driver /destination:\"{dismExport}\"");
+    
+    <span class="code-cm">// Method 3: Copy FileRepository folder</span>
+    <span class="code-kw">await</span> Task.Run(() =&gt; CopyDirectoryWithProgress(fileRepo, destRepo, ...));
+    
+    <span class="code-cm">// Method 4: Copy INF files</span>
+    <span class="code-kw">foreach</span> (<span class="code-kw">var</span> f <span class="code-kw">in</span> Directory.GetFiles(infDir, "*.inf"))
+        File.Copy(f, Path.Combine(destInf, Path.GetFileName(f)), <span class="code-kw">true</span>);
+    
+    <span class="code-cm">// Method 5: Copy System32\drivers</span>
+    <span class="code-kw">foreach</span> (<span class="code-kw">var</span> f <span class="code-kw">in</span> Directory.GetFiles(sys32Drivers))
+        File.Copy(f, Path.Combine(destSysDrivers, fi.Name), <span class="code-kw">true</span>);
+    
+    <span class="code-cm">// Method 6: Export registry classes</span>
+    <span class="code-kw">await</span> RunProcessAsync("reg.exe", $"export \"HKLM\\...\" \"{regFile}\" /y");
+    
+    <span class="code-cm">// Generate restore script</span>
+    File.WriteAllText(restoreScript, script.ToString(), Encoding.UTF8);
+}</pre>
+
+<h2>5. BackupWindowsActivationAsync</h2>
+<p>Captures Windows product key, edition, license, and system manifest.</p>
+
+<pre><span class="code-kw">private async</span> Task&lt;BackupResult&gt; <span class="code-hl">BackupWindowsActivationAsync</span>(<span class="code-kw">string</span> backupRoot)
+{
+    <span class="code-kw">var</span> winInfoService = <span class="code-kw">new</span> WindowsInfoService();
+    
+    <span class="code-cm">// Get product key</span>
+    sb.AppendLine($"Product Key: {winInfoService.GetWindowsKey()}");
+    
+    <span class="code-cm">// Get edition</span>
+    sb.AppendLine($"Edition: {winInfoService.GetWindowsEdition()}");
+    
+    <span class="code-cm">// Get version and build</span>
+    sb.AppendLine($"Version: {winInfoService.GetWindowsVersion()}");
+    sb.AppendLine($"Build: {winInfoService.GetBuildNumber()}");
+    
+    <span class="code-cm">// Get hardware info</span>
+    sb.AppendLine($"Computer: {Environment.MachineName}");
+    sb.AppendLine($"RAM: {GetRamAmount()}");
+    sb.AppendLine($"CPUs: {Environment.ProcessorCount}");
+    
+    <span class="code-cm">// Export license details</span>
+    <span class="code-kw">await</span> RunProcessAsync("slmgr.exe", $"/dlv > \"{licenseFile}\"");
+}</pre>
+
+<h2>Events</h2>
+<table>
+<tr><th>Event</th><th>Type</th><th>Fires When</th></tr>
+<tr><td>ProgressChanged</td><td>Action&lt;BackupProgress&gt;</td><td>Every 5 files during copy</td></tr>
+<tr><td>BackupCompleted</td><td>Action&lt;BackupHistory&gt;</td><td>Backup finishes (success/fail/cancel)</td></tr>
+</table>
+
+<h2>Key Design Decisions</h2>
+<div class="card">
+<h3>1. Count Before Copy</h3>
+<p>Files are counted first to set accurate TotalFiles/TotalBytes for progress calculation.</p>
+</div>
+<div class="card">
+<h3>3. Progress Every 5 Files</h3>
+<p>Fires progress events every 5 files to avoid flooding the UI thread while still showing real-time updates.</p>
+</div>
+<div class="card">
+<h3>3. Cancellation Support</h3>
+<p>Checks _cts.Token.IsCancellationRequested and _isRunning flag at every file iteration for immediate cancellation.</p>
+</div>
+
+<div class="footer">
+BackupService.cs — SmartBackup v1.0.0 | Ali Dehshiri Pariz
+</div>
+
+</div>
+</body>
+</html>

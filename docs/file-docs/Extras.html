@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Extras.cs - Code Documentation</title>
+<style>
+@page{size:A4;margin:18mm}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Segoe UI',monospace;color:#2D2D44;line-height:1.7;background:#fff}
+.cover{page-break-after:always;display:flex;flex-direction:column;justify-content:center;align-items:center;min-height:100vh;background:linear-gradient(135deg,#FDF2F8,#EDE9FE 50%,#FCE7F3);text-align:center;padding:40px}
+.cover h1{font-size:36px;background:linear-gradient(135deg,#FF6B9D,#C084FC);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.cover .sub{font-size:18px;color:#7C3AED;margin:10px 0 30px}
+.cover .flower{font-size:50px;margin-bottom:15px}
+.content{max-width:820px;margin:0 auto;padding:30px 40px}
+h1{font-size:26px;color:#4A1942;margin:30px 0 12px;padding-bottom:6px;border-bottom:2px solid #FF6B9D}
+h2{font-size:20px;color:#7C3AED;margin:22px 0 10px}
+pre{background:#1e1e2e;color:#cdd6f4;padding:16px;border-radius:10px;font-size:12px;overflow-x:auto;margin:10px 0;line-height:1.5}
+.card{background:#FDF2F8;border-radius:12px;padding:14px;margin:10px 0;border-left:4px solid #FF6B9D}
+.card h3{margin:0 0 4px;font-size:14px;color:#FF6B9D}
+.card p{margin:0;font-size:13px;color:#4A4A6A}
+table{width:100%;border-collapse:collapse;margin:12px 0;font-size:12px}
+th{background:linear-gradient(135deg,#FF6B9D,#C084FC);color:#fff;padding:8px 12px;text-align:left}
+td{padding:6px 12px;border-bottom:1px solid #F0F0F5}
+.footer{text-align:center;margin-top:30px;padding:15px;color:#C4B5FD;font-size:10px;border-top:1px solid #F0F0F5}
+</style>
+</head>
+<body>
+<div class="cover">
+<div class="flower">&#x273F;</div>
+<h1>Extras.cs</h1>
+<div class="sub">Utility Services — 180+ Lines</div>
+<p style="color:#C4B5FD">UpdateService, WindowsInfoService, NetworkBackupService</p>
+</div>
+<div class="content">
+
+<h1>File Overview</h1>
+<div class="card">
+<h3>Purpose</h3>
+<p>Extras.cs contains three utility services: UpdateService for checking new versions, WindowsInfoService for Windows activation info, and NetworkBackupService for NAS/SMB connections.</p>
+</div>
+
+<h1>UpdateService</h1>
+<pre><span class="code-kw">public class</span> <span class="code-hl">UpdateService</span>
+{
+    <span class="code-kw">public async</span> Task&lt;UpdateInfo&gt; <span class="code-hl">CheckForUpdateAsync</span>()
+    {
+        <span class="code-kw">var</span> info = <span class="code-kw">new</span> UpdateInfo { CurrentVersion = "1.0.0" };
+        
+        <span class="code-kw">try</span>
+        {
+            <span class="code-kw">using</span> (<span class="code-kw">var</span> client = <span class="code-kw">new</span> WebClient())
+            {
+                client.Encoding = Encoding.UTF8;
+                <span class="code-kw">var</span> versionData = <span class="code-kw">await</span> client.DownloadStringTaskAsync(VERSION_URL);
+                <span class="code-kw">var</span> lines = versionData.Split('\n');
+                
+                <span class="code-kw">if</span> (lines.Length >= 1) info.LatestVersion = lines[0].Trim();
+                <span class="code-kw">if</span> (lines.Length >= 2) info.DownloadUrl = lines[1].Trim();
+                <span class="code-kw">if</span> (lines.Length >= 3) info.ReleaseNotes = lines[2].Trim();
+                
+                info.UpdateAvailable = info.LatestVersion != info.CurrentVersion;
+            }
+        }
+        <span class="code-kw">catch</span> { info.UpdateAvailable = <span class="code-kw">false</span>; }
+        
+        <span class="code-kw">return</span> info;
+    }
+}</pre>
+
+<h1>WindowsInfoService</h1>
+<pre><span class="code-kw">public class</span> <span class="code-hl">WindowsInfoService</span>
+{
+    <span class="code-kw">public string</span> <span class="code-hl">GetWindowsKey</span>()
+    {
+        <span class="code-kw">var</span> psi = <span class="code-kw">new</span> ProcessStartInfo
+        {
+            FileName = "powershell.exe",
+            Arguments = "-NoProfile -Command \"$key = (Get-WmiObject " +
+                "-Query \\\"SELECT OA3xOriginalProductKey FROM " +
+                "SoftwareLicensingService\\\").OA3xOriginalProductKey; " +
+                "if ($key) { $key } else { (Get-ItemProperty " +
+                "'HKLM:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion').ProductId }\"",
+            UseShellExecute = <span class="code-kw">false</span>,
+            CreateNoWindow = <span class="code-kw">true</span>,
+            RedirectStandardOutput = <span class="code-kw">true</span>
+        };
+        
+        <span class="code-kw">using</span> (<span class="code-kw">var</span> process = Process.Start(psi))
+        {
+            <span class="code-kw">var</span> output = process.StandardOutput.ReadToEnd().Trim();
+            process.WaitForExit();
+            <span class="code-kw">return</span> output;
+        }
+    }
+    
+    <span class="code-kw">public string</span> <span class="code-hl">GetWindowsEdition</span>() { <span class="code-cm">/* wmic os get Caption */</span> }
+    <span class="code-kw">public string</span> <span class="code-hl">GetWindowsVersion</span>() { <span class="code-cm">/* Environment.OSVersion */</span> }
+    <span class="code-kw">public string</span> <span class="code-hl">GetBuildNumber</span>() { <span class="code-cm">/* Environment.OSVersion.Version.Build */</span> }
+}</pre>
+
+<h1>NetworkBackupService</h1>
+<pre><span class="code-kw">public class</span> <span class="code-hl">NetworkBackupService</span>
+{
+    <span class="code-kw">public bool</span> <span class="code-hl">TestConnection</span>(<span class="code-kw">string</span> networkPath, <span class="code-kw">string</span> username, <span class="code-kw">string</span> password)
+    {
+        <span class="code-kw">if</span> (!<span class="code-kw">string</span>.IsNullOrEmpty(username))
+        {
+            <span class="code-kw">var</span> psi = <span class="code-kw">new</span> ProcessStartInfo
+            {
+                FileName = "net.exe",
+                Arguments = $"use \"{networkPath}\" /user:{username} {password}",
+                UseShellExecute = <span class="code-kw">false</span>,
+                CreateNoWindow = <span class="code-kw">true</span>
+            };
+            <span class="code-kw">using</span> (<span class="code-kw">var</span> process = Process.Start(psi))
+            {
+                process.WaitForExit();
+                <span class="code-kw">return</span> process.ExitCode == 0;
+            }
+        }
+        <span class="code-kw">return</span> Directory.Exists(networkPath);
+    }
+    
+    <span class="code-kw">public void</span> <span class="code-hl">Disconnect</span>(<span class="code-kw">string</span> networkPath)
+    {
+        <span class="code-kw">var</span> psi = <span class="code-kw">new</span> ProcessStartInfo
+        {
+            FileName = "net.exe",
+            Arguments = $"use \"{networkPath}\" /delete /yes"
+        };
+        <span class="code-kw">using</span> (<span class="code-kw">var</span> process = Process.Start(psi))
+            process.WaitForExit();
+    }
+}</pre>
+
+<div class="card">
+<h3>Design Pattern</h3>
+<p>All three services use Process.Start to run system commands. This is the standard approach for .NET Framework 4.7.2 where PowerShell SDK is not available.</p>
+</div>
+
+<div class="footer">Extras.cs — SmartBackup v1.0.0</div>
+</div>
+</body>
+</html>

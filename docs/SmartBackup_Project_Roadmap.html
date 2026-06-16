@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>SmartBackup - Project Roadmap</title>
+<style>
+@page{size:A4;margin:12mm}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Segoe UI',sans-serif;color:#2D2D44;background:#fff}
+
+/* COVER */
+.cover{page-break-after:always;min-height:100vh;background:linear-gradient(135deg,#1a1a2e 0%,#16213e 50%,#0f3460 100%);display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;color:#fff;position:relative;overflow:hidden}
+.cover::before{content:'';position:absolute;width:600px;height:600px;border-radius:50%;background:radial-gradient(circle,rgba(255,107,157,0.3),transparent 70%);top:-200px;right:-200px}
+.cover::after{content:'';position:absolute;width:400px;height:400px;border-radius:50%;background:radial-gradient(circle,rgba(192,132,252,0.3),transparent 70%);bottom:-100px;left:-100px}
+.cover h1{font-size:64px;background:linear-gradient(135deg,#FF6B9D,#C084FC,#FF6B9D);-webkit-background-clip:text;-webkit-text-fill-color:transparent;margin-bottom:10px;z-index:1}
+.cover .tagline{font-size:22px;color:#C4B5FD;margin-bottom:40px;z-index:1}
+.cover .line{width:300px;height:4px;background:linear-gradient(90deg,#FF6B9D,#C084FC,#FF6B9D);border-radius:2px;margin:0 auto 30px;z-index:1}
+.cover .meta{font-size:14px;color:#8888AA;z-index:1}
+.cover .flower{font-size:80px;z-index:1;margin-bottom:20px}
+.cover .badge-row{display:flex;gap:12px;margin-top:20px;z-index:1}
+.cover .badge{background:rgba(255,255,255,0.1);border:1px solid rgba(255,255,255,0.2);border-radius:20px;padding:8px 20px;font-size:12px;color:#C4B5FD}
+
+/* CONTENT */
+.content{max-width:900px;margin:0 auto;padding:30px 40px}
+.page{page-break-before:always}
+
+/* HEADINGS */
+h1{font-size:36px;color:#4A1942;margin:35px 0 20px;position:relative;padding-bottom:12px}
+h1::after{content:'';position:absolute;bottom:0;left:0;width:80px;height:4px;background:linear-gradient(90deg,#FF6B9D,#C084FC);border-radius:2px}
+h2{font-size:24px;color:#7C3AED;margin:28px 0 12px}
+h3{font-size:18px;color:#FF6B9D;margin:20px 0 10px}
+p{margin:8px 0;color:#4A4A6A;font-size:14px;line-height:1.8}
+
+/* TIMELINE */
+.timeline{position:relative;padding:20px 0}
+.timeline::before{content:'';position:absolute;left:30px;top:0;bottom:0;width:3px;background:linear-gradient(180deg,#FF6B9D,#C084FC,#22C55E,#FB923C);border-radius:2px}
+.timeline-item{position:relative;margin-bottom:30px;padding-left:70px}
+.timeline-item::before{content:'';position:absolute;left:20px;top:5px;width:22px;height:22px;border-radius:50%;border:3px solid #FF6B9D;background:#fff;z-index:1}
+.timeline-item.done::before{background:#22C55E;border-color:#22C55E}
+.timeline-item.active::before{background:#FF6B9D;border-color:#FF6B9D;box-shadow:0 0 0 6px rgba(255,107,157,0.3)}
+.timeline-item.future::before{background:#C084FC;border-color:#C084FC}
+.timeline-date{font-size:12px;color:#C084FC;font-weight:bold;margin-bottom:4px}
+.timeline-title{font-size:18px;color:#4A1942;font-weight:bold;margin-bottom:6px}
+.timeline-desc{font-size:13px;color:#6B7280;line-height:1.6}
+.timeline-tags{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}
+.tag{display:inline-block;padding:3px 10px;border-radius:12px;font-size:10px;font-weight:bold}
+.tag-done{background:#DCFCE7;color:#166534}
+.tag-active{background:#FCE7F3;color:#BE185D}
+.tag-future{background:#EDE9FE;color:#7C3AED}
+.tag-tech{background:#FEF3C7;color:#92400E}
+
+/* CARDS */
+.card-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:20px 0}
+.card{background:linear-gradient(135deg,#FDF2F8,#FCE7F3);border-radius:16px;padding:20px;text-align:center;border:1px solid rgba(255,107,157,0.1)}
+.card .icon{font-size:40px;margin-bottom:10px}
+.card .title{font-size:16px;font-weight:bold;color:#4A1942;margin-bottom:6px}
+.card .value{font-size:28px;font-weight:bold;background:linear-gradient(135deg,#FF6B9D,#C084FC);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.card .label{font-size:11px;color:#C4B5FD;margin-top:4px}
+
+/* STAT BOXES */
+.stat-row{display:flex;gap:16px;margin:20px 0}
+.stat-box{flex:1;background:#fff;border-radius:14px;padding:18px;text-align:center;border:1px solid #F3E8FF;box-shadow:0 4px 15px rgba(0,0,0,0.03)}
+.stat-box .num{font-size:32px;font-weight:bold;background:linear-gradient(135deg,#FF6B9D,#C084FC);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.stat-box .txt{font-size:12px;color:#9CA3AF;margin-top:4px}
+
+/* FEATURE GRID */
+.feature-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin:20px 0}
+.feature{display:flex;align-items:center;gap:12px;background:#FDF2F8;border-radius:12px;padding:14px}
+.feature .ficon{width:40px;height:40px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0}
+.feature .ftext{font-size:13px;color:#4A4A6A}
+.feature .ftitle{font-weight:bold;color:#4A1942;margin-bottom:2px}
+
+/* TABLES */
+table{width:100%;border-collapse:collapse;margin:15px 0;font-size:13px}
+th{background:linear-gradient(135deg,#FF6B9D,#C084FC);color:#fff;padding:10px 14px;text-align:left}
+td{padding:8px 14px;border-bottom:1px solid #F0F0F5}
+tr:nth-child(even){background:#FDF2F8}
+
+/* MILESTONE */
+.milestone{background:linear-gradient(135deg,#FF6B9D,#C084FC);border-radius:16px;padding:24px;color:#fff;margin:20px 0;display:flex;align-items:center;gap:20px}
+.milestone .micon{font-size:50px;flex-shrink:0}
+.milestone .mtitle{font-size:22px;font-weight:bold}
+.milestone .mdesc{font-size:14px;opacity:0.9;margin-top:4px}
+
+/* TECH STACK */
+.tech-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:20px 0}
+.tech{background:#fff;border-radius:12px;padding:16px;text-align:center;border:1px solid #F3E8FF}
+.tech .ticon{font-size:30px;margin-bottom:8px}
+.tech .tname{font-size:14px;font-weight:bold;color:#4A1942}
+.tech .tdesc{font-size:11px;color:#9CA3AF;margin-top:4px}
+
+/* FOOTER */
+.footer{text-align:center;padding:30px;color:#C4B5FD;font-size:11px;border-top:1px solid #F0F0F5;margin-top:40px}
+.footer .flower{font-size:30px}
+
+/* DIVIDER */
+.divider{height:2px;background:linear-gradient(90deg,transparent,#FF6B9D,#C084FC,transparent);margin:30px 0;border-radius:1px}
+
+/* QUOTE */
+.quote{background:#FDF2F8;border-left:4px solid #FF6B9D;border-radius:0 12px 12px 0;padding:16px 20px;margin:20px 0;font-style:italic;color:#7C3AED;font-size:14px}
+.quote .author{font-style:normal;font-weight:bold;color:#4A1942;margin-top:8px;font-size:12px}
+</style>
+</head>
+<body>
+
+<!-- EPIC COVER -->
+<div class="cover">
+<div class="flower">&#x273F;</div>
+<h1>SmartBackup</h1>
+<div class="line"></div>
+<div class="tagline">Smart &amp; Automatic Backup Recovery</div>
+<div class="meta">Complete Project Roadmap — From Idea to Production</div>
+<div class="badge-row">
+<div class="badge">&#x1F4C5; June 2026</div>
+<div class="badge">&#x1F4BB; .NET Framework 4.7.2</div>
+<div class="badge">&#x1F3A8; Bloom Theme</div>
+<div class="badge">&#x1F310; Bilingual EN/FA</div>
+</div>
+<div class="meta" style="margin-top:40px">Developer: Ali Dehshiri Pariz</div>
+</div>
+
+<div class="content">
+
+<!-- PAGE 1: THE VISION -->
+<div class="page"></div>
+<h1>&#x1F3AF; The Vision</h1>
+
+<div class="quote">
+"The idea was simple: one-click complete system backup that captures everything — files, drivers, system settings, browser data, and Windows activation — so you can wipe your disk and restore everything from a single backup."
+<div class="author">— Ali Dehshiri Pariz, June 2026</div>
+</div>
+
+<h2>The Problem We Solved</h2>
+<p>When reinstalling Windows, users lose everything: files, drivers, WiFi passwords, browser bookmarks, saved passwords, system settings, and even Windows activation. SmartBackup solves this by capturing ALL of it in one backup.</p>
+
+<div class="card-grid">
+<div class="card">
+<div class="icon">&#x1F4E6;</div>
+<div class="title">Files</div>
+<div class="value">25+</div>
+<div class="label">Backup Categories</div>
+</div>
+<div class="card">
+<div class="icon">&#x1F50C;</div>
+<div class="title">Drivers</div>
+<div class="value">6</div>
+<div class="label">Backup Methods</div>
+</div>
+<div class="card">
+<div class="icon">&#x1F310;</div>
+<div class="title">Online</div>
+<div class="value">SSH</div>
+<div class="label">Server Backup</div>
+</div>
+</div>
+
+<div class="divider"></div>
+
+<!-- PAGE 2: PROJECT TIMELINE -->
+<h1>&#x1F4C5; Project Timeline</h1>
+
+<div class="timeline">
+<div class="timeline-item done">
+<div class="timeline-date">June 15, 2026 — Day 1</div>
+<div class="timeline-title">&#x1F680; Project Started</div>
+<div class="timeline-desc">Created WPF app with .NET Framework 4.7.2. Basic project structure: Models, Services, ViewModels, Views. Bloom theme (pink/purple gradient) applied.</div>
+<div class="timeline-tags">
+<span class="tag tag-done">&#x2714; Done</span>
+<span class="tag tag-tech">WPF</span>
+<span class="tag tag-tech">C# 7.3</span>
+</div>
+</div>
+
+<div class="timeline-item done">
+<div class="timeline-date">June 15, 2026 — Day 1</div>
+<div class="timeline-title">&#x1F3A8; UI Design &amp; Theme</div>
+<div class="timeline-desc">Bloom theme created: pink/purple gradients, rounded corners, soft shadows, flower motif. 8 navigation items, dashboard with stats cards.</div>
+<div class="timeline-tags">
+<span class="tag tag-done">&#x2714; Done</span>
+<span class="tag tag-tech">XAML</span>
+<span class="tag tag-tech">Styles</span>
+</div>
+</div>
+
+<div class="timeline-item done">
+<div class="timeline-date">June 15, 2026 — Day 1</div>
+<div class="timeline-title">&#x1F4E6; Core Backup Engine</div>
+<div class="timeline-desc">BackupService built with 25+ categories. File copy with progress tracking. Disk space checking. Backup verification.</div>
+<div class="timeline-tags">
+<span class="tag tag-done">&#x2714; Done</span>
+<span class="tag tag-tech">BackupService</span>
+<span class="tag tag-tech">Async/Await</span>
+</div>
+</div>
+
+<div class="timeline-item done">
+<div class="timeline-date">June 15, 2026 — Day 1</div>
+<div class="timeline-title">&#x1F50C; Driver Backup (6 Methods)</div>
+<div class="timeline-desc">PnPUtil, DISM, FileRepository, INF files, System32 drivers, Registry. Auto-generated restore script.</div>
+<div class="timeline-tags">
+<span class="tag tag-done">&#x2714; Done</span>
+<span class="tag tag-tech">Admin Elevation</span>
+</div>
+</div>
+
+<div class="timeline-item done">
+<div class="timeline-date">June 16, 2026 — Day 2</div>
+<div class="timeline-title">&#x1F4BB; Full-Screen Progress Page</div>
+<div class="timeline-desc">Big percentage display, spinning ring animation, real-time speed/ETA/file count. Customer/device name tracking.</div>
+<div class="timeline-tags">
+<span class="tag tag-done">&#x2714; Done</span>
+<span class="tag tag-tech">Animations</span>
+<span class="tag tag-tech">DispatcherTimer</span>
+</div>
+</div>
+
+<div class="timeline-item done">
+<div class="timeline-date">June 16, 2026 — Day 2</div>
+<div class="timeline-title">&#x1F310; Online Server (SSH/SFTP)</div>
+<div class="timeline-desc">SSH.NET integration. Connect to Linux VPS, zip &amp; upload, list/delete backups, server info display.</div>
+<div class="timeline-tags">
+<span class="tag tag-done">&#x2714; Done</span>
+<span class="tag tag-tech">SSH.NET</span>
+<span class="tag tag-tech">SFTP</span>
+</div>
+</div>
+
+<div class="timeline-item done">
+<div class="timeline-date">June 16, 2026 — Day 2</div>
+<div class="timeline-title">&#x1F4AC; English/Farsi Language</div>
+<div class="timeline-desc">200+ translations. RTL layout support. Language toggle button. Persistent language preference.</div>
+<div class="timeline-tags">
+<span class="tag tag-done">&#x2714; Done</span>
+<span class="tag tag-tech">Localization</span>
+<span class="tag tag-tech">RTL</span>
+</div>
+</div>
+
+<div class="timeline-item done">
+<div class="timeline-date">June 16, 2026 — Day 2</div>
+<div class="timeline-title">&#x1F511; Browser Passwords &amp; Windows Activation</div>
+<div class="timeline-desc">Chrome/Edge/Firefox login data backup. Windows product key, edition, license extraction.</div>
+<div class="timeline-tags">
+<span class="tag tag-done">&#x2714; Done</span>
+<span class="tag tag-tech">BrowserBackupService</span>
+</div>
+</div>
+
+<div class="timeline-item done">
+<div class="timeline-date">June 16, 2026 — Day 2</div>
+<div class="timeline-title">&#x1F4DD; Complete Documentation</div>
+<div class="timeline-desc">README, CHANGELOG, ARCHITECTURE, FEATURES, INSTALL, API docs. Both English and Farsi versions.</div>
+<div class="timeline-tags">
+<span class="tag tag-done">&#x2714; Done</span>
+<span class="tag tag-tech">Markdown</span>
+<span class="tag tag-tech">HTML</span>
+</div>
+</div>
+</div>
+
+<div class="divider"></div>
+
+<!-- PAGE 3: ARCHITECTURE -->
+<div class="page"></div>
+<h1>&#x1F3D7; Architecture</h1>
+
+<div class="milestone">
+<div class="micon">&#x1F9E9;</div>
+<div>
+<div class="mtitle">MVVM Pattern</div>
+<div class="mdesc">Model-View-ViewModel architecture with Service Layer for clean separation of concerns</div>
+</div>
+</div>
+
+<h2>Project Structure</h2>
+<table>
+<tr><th>Layer</th><th>Files</th><th>Purpose</th></tr>
+<tr><td>&#x1F4E6; Models</td><td>3</td><td>BackupJob, BackupHistory, AppSettings</td></tr>
+<tr><td>&#x2699; Services</td><td>10</td><td>Backup, SSH, History, Language, Verify, Browser, etc.</td></tr>
+<tr><td>&#x1F9E1; ViewModels</td><td>3</td><td>BaseVM, MainVM, DashboardVM</td></tr>
+<tr><td>&#x1F3A8; Views</td><td>10</td><td>All XAML pages + dialogs</td></tr>
+<tr><td>&#x1F527; Converters</td><td>1</td><td>BoolToVisibility</td></tr>
+<tr><td>&#x1F3A8; Resources</td><td>1</td><td>Bloom theme styles</td></tr>
+</table>
+
+<h2>Service Architecture</h2>
+<div class="feature-grid">
+<div class="feature">
+<div class="ficon" style="background:linear-gradient(135deg,#FF6B9D,#C084FC);color:#fff">&#x2699;</div>
+<div><div class="ftitle">BackupService</div><div class="ftext">Core engine — 1200+ lines</div></div>
+</div>
+<div class="feature">
+<div class="ficon" style="background:linear-gradient(135deg,#22C55E,#16A34A);color:#fff">&#x1F310;</div>
+<div><div class="ftitle">SshService</div><div class="ftext">SSH/SFTP operations</div></div>
+</div>
+<div class="feature">
+<div class="ficon" style="background:linear-gradient(135deg,#FB923C,#F59E0B);color:#fff">&#x1F4DC;</div>
+<div><div class="ftitle">HistoryService</div><div class="ftext">CSV-based persistence</div></div>
+</div>
+<div class="feature">
+<div class="ficon" style="background:linear-gradient(135deg,#C084FC,#A855F7);color:#fff">&#x1F4AC;</div>
+<div><div class="ftitle">LanguageService</div><div class="ftext">EN/FA translations</div></div>
+</div>
+<div class="feature">
+<div class="ficon" style="background:linear-gradient(135deg,#FF6B9D,#FB7185);color:#fff">&#x2705;</div>
+<div><div class="ftitle">BackupVerifier</div><div class="ftext">Integrity + disk check</div></div>
+</div>
+<div class="feature">
+<div class="ficon" style="background:linear-gradient(135deg,#22C55E,#4ADE80);color:#fff">&#x1F511;</div>
+<div><div class="ftitle">BrowserBackup</div><div class="ftext">Chrome/Edge/Firefox</div></div>
+</div>
+<div class="feature">
+<div class="ficon" style="background:linear-gradient(135deg,#F59E0B,#EAB308);color:#fff">&#x1F4BB;</div>
+<div><div class="ftitle">WindowsInfo</div><div class="ftext">Product key + license</div></div>
+</div>
+<div class="feature">
+<div class="ficon" style="background:linear-gradient(135deg,#3B82F6,#2563EB);color:#fff">&#x1F50C;</div>
+<div><div class="ftitle">DriveHelper</div><div class="ftext">Auto-detect best drive</div></div>
+</div>
+</div>
+
+<div class="divider"></div>
+
+<!-- PAGE 4: FEATURES -->
+<div class="page"></div>
+<h1>&#x2728; Features Showcase</h1>
+
+<div class="stat-row">
+<div class="stat-box">
+<div class="num">25+</div>
+<div class="txt">Backup Categories</div>
+</div>
+<div class="stat-box">
+<div class="num">6</div>
+<div class="txt">Driver Methods</div>
+</div>
+<div class="stat-box">
+<div class="num">200+</div>
+<div class="txt">Translations</div>
+</div>
+<div class="stat-box">
+<div class="num">2</div>
+<div class="txt">Languages</div>
+</div>
+</div>
+
+<h2>Backup Categories</h2>
+<div class="feature-grid">
+<div class="feature">
+<div class="ficon" style="background:#FDF2F8;color:#FF6B9D">&#x1F4C4;</div>
+<div><div class="ftitle">User Folders</div><div class="ftext">Documents, Pictures, Music, Videos, Desktop, Downloads + 6 more</div></div>
+</div>
+<div class="feature">
+<div class="ficon" style="background:#F5F3FF;color:#C084FC">&#x1F50C;</div>
+<div><div class="ftitle">Drivers</div><div class="ftext">GPU, Network, Bluetooth, Audio, Storage, USB — ALL drivers</div></div>
+</div>
+<div class="feature">
+<div class="ficon" style="background:#FFF7ED;color:#FB923C">&#x1F4F6;</div>
+<div><div class="ftitle">WiFi Profiles</div><div class="ftext">All WiFi networks + passwords</div></div>
+</div>
+<div class="feature">
+<div class="ficon" style="background:#F0FDF4;color:#22C55E">&#x1F4BB;</div>
+<div><div class="ftitle">System Info</div><div class="ftext">IP, disks, firewall, env vars, hostname</div></div>
+</div>
+<div class="feature">
+<div class="ficon" style="background:#FDF2F8;color:#FF6B9D">&#x1F511;</div>
+<div><div class="ftitle">Registry</div><div class="ftext">HKCU, HKLM\SOFTWARE, SYSTEM, SAM, SECURITY</div></div>
+</div>
+<div class="feature">
+<div class="ficon" style="background:#F5F3FF;color:#C084FC">&#x1F524;</div>
+<div><div class="ftitle">Fonts</div><div class="ftext">System fonts + registry font list</div></div>
+</div>
+<div class="feature">
+<div class="ficon" style="background:#FFF7ED;color:#FB923C">&#x1F4E6;</div>
+<div><div class="ftitle">Installed Apps</div><div class="ftext">WMI list, PowerShell registry, startup</div></div>
+</div>
+<div class="feature">
+<div class="ficon" style="background:#F0FDF4;color:#22C55E">&#x1F510;</div>
+<div><div class="ftitle">Browser Data</div><div class="ftext">Chrome, Edge, Firefox passwords + cookies</div></div>
+</div>
+<div class="feature">
+<div class="ficon" style="background:#FDF2F8;color:#FF6B9D">&#x1F11E;</div>
+<div><div class="ftitle">Windows Activation</div><div class="ftext">Product key, edition, license, manifest</div></div>
+</div>
+<div class="feature">
+<div class="ficon" style="background:#F5F3FF;color:#C084FC">&#x1F310;</div>
+<div><div class="ftitle">Online Server</div><div class="ftext">SSH/SFTP backup to Linux VPS</div></div>
+</div>
+<div class="feature">
+<div class="ficon" style="background:#FFF7ED;color:#FB923C">&#x1F4E1;</div>
+<div><div class="ftitle">Network Backup</div><div class="ftext">NAS/SMB shared folders</div></div>
+</div>
+<div class="feature">
+<div class="ficon" style="background:#F0FDF4;color:#22C55E">&#x2714;</div>
+<div><div class="ftitle">System Restore</div><div class="ftext">Windows restore point creation</div></div>
+</div>
+</div>
+
+<div class="divider"></div>
+
+<!-- PAGE 5: TECH STACK -->
+<div class="page"></div>
+<h1>&#x1F527; Technology Stack</h1>
+
+<div class="tech-grid">
+<div class="tech">
+<div class="ticon">&#x1F4E6;</div>
+<div class="tname">.NET 4.7.2</div>
+<div class="tdesc">Runtime</div>
+</div>
+<div class="tech">
+<div class="ticon">&#x1F3A8;</div>
+<div class="tname">WPF</div>
+<div class="tdesc">UI Framework</div>
+</div>
+<div class="tech">
+<div class="ticon">&#x2726;</div>
+<div class="tname">C# 7.3</div>
+<div class="tdesc">Language</div>
+</div>
+<div class="tech">
+<div class="ticon">&#x1F4DC;</div>
+<div class="tname">XAML</div>
+<div class="tdesc">UI Markup</div>
+</div>
+<div class="tech">
+<div class="ticon">&#x1F310;</div>
+<div class="tname">SSH.NET</div>
+<div class="tdesc">SSH/SFTP</div>
+</div>
+<div class="tech">
+<div class="ticon">&#x1F4BE;</div>
+<div class="tname">CSV</div>
+<div class="tdesc">History Storage</div>
+</div>
+<div class="tech">
+<div class="ticon">&#x1F4AC;</div>
+<div class="tname">Dictionary</div>
+<div class="tdesc">Translations</div>
+</div>
+<div class="tech">
+<div class="ticon">&#x2699;</div>
+<div class="tname">Process</div>
+<div class="tdesc">System Commands</div>
+</div>
+</div>
+
+<h2>Code Statistics</h2>
+<div class="stat-row">
+<div class="stat-box">
+<div class="num">29</div>
+<div class="txt">C# Files</div>
+</div>
+<div class="stat-box">
+<div class="num">15</div>
+<div class="txt">XAML Files</div>
+</div>
+<div class="stat-box">
+<div class="num">5,000+</div>
+<div class="txt">Lines of Code</div>
+</div>
+<div class="stat-box">
+<div class="num">8</div>
+<div class="txt">Services</div>
+</div>
+</div>
+
+<div class="divider"></div>
+
+<!-- PAGE 6: UI/UX DESIGN -->
+<div class="page"></div>
+<h1>&#x1F3A8; UI/UX Design</h1>
+
+<div class="milestone">
+<div class="micon">&#x1F33C;</div>
+<div>
+<div class="mtitle">Bloom Theme</div>
+<div class="mdesc">A custom pink/purple gradient theme designed for beauty, modernity, and professionalism</div>
+</div>
+</div>
+
+<h2>Color Palette</h2>
+<table>
+<tr><th>Color</th><th>Hex</th><th>Usage</th></tr>
+<tr><td style="background:#FF6B9D;color:#fff;padding:4px 12px;border-radius:6px">Primary Pink</td><td>#FF6B9D</td><td>Buttons, accents, active states</td></tr>
+<tr><td style="background:#C084FC;color:#fff;padding:4px 12px;border-radius:6px">Purple</td><td>#C084FC</td><td>Secondary accent, icons</td></tr>
+<tr><td style="background:#FB7185;color:#fff;padding:4px 12px;border-radius:6px">Rose</td><td>#FB7185</td><td>Highlights, badges</td></tr>
+<tr><td style="background:#4A1942;color:#fff;padding:4px 12px;border-radius:6px">Dark</td><td>#4A1942</td><td>Primary text</td></tr>
+<tr><td style="background:#FDF2F8;border:1px solid #eee;padding:4px 12px;border-radius:6px">Background</td><td>#FDF2F8</td><td>Page background</td></tr>
+</table>
+
+<h2>Animations</h2>
+<table>
+<tr><th>Animation</th><th>Duration</th><th>Trigger</th></tr>
+<tr><td>&#x2728; Window Fade-In</td><td>600ms</td><td>App launch</td></tr>
+<tr><td>&#x1F504; Page Transition</td><td>300ms</td><td>Navigation</td></tr>
+<tr><td>&#x1F500; Spinner Rotation</td><td>Continuous</td><td>During backup</td></tr>
+<tr><td>&#x1F389; Completion Bounce</td><td>300ms</td><td>Backup done</td></tr>
+<tr><td>&#x1F448; Dialog Fade-In</td><td>400ms</td><td>Customer popup</td></tr>
+</table>
+
+<h2>UI Components</h2>
+<div class="feature-grid">
+<div class="feature">
+<div class="ficon" style="background:linear-gradient(135deg,#FF6B9D,#C084FC);color:#fff">&#x1F4CA;</div>
+<div><div class="ftitle">Dashboard</div><div class="ftext">Stats cards, job list, storage overview</div></div>
+</div>
+<div class="feature">
+<div class="ficon" style="background:linear-gradient(135deg,#FF6B9D,#C084FC);color:#fff">&#x1F504;</div>
+<div><div class="ftitle">Progress Page</div><div class="ftext">Full-screen with spinner, ETA, speed</div></div>
+</div>
+<div class="feature">
+<div class="ficon" style="background:linear-gradient(135deg,#FF6B9D,#C084FC);color:#fff">&#x1F4DD;</div>
+<div><div class="ftitle">Customer Dialog</div><div class="ftext">Name + device before backup</div></div>
+</div>
+<div class="feature">
+<div class="ficon" style="background:linear-gradient(135deg,#FF6B9D,#C084FC);color:#fff">&#x1F4AC;</div>
+<div><div class="ftitle">Language Toggle</div><div class="ftext">EN/FA with RTL layout flip</div></div>
+</div>
+</div>
+
+<div class="divider"></div>
+
+<!-- PAGE 7: ACHIEVEMENTS -->
+<div class="page"></div>
+<h1>&#x1F3C6; Achievements Unlocked</h1>
+
+<div class="stat-row">
+<div class="stat-box" style="border:2px solid #22C55E">
+<div class="num" style="color:#22C55E;-webkit-text-fill-color:#22C55E">&#x2714;</div>
+<div class="txt">25+ Backup Categories</div>
+</div>
+<div class="stat-box" style="border:2px solid #22C55E">
+<div class="num" style="color:#22C55E;-webkit-text-fill-color:#22C55E">&#x2714;</div>
+<div class="txt">6-Method Driver Backup</div>
+</div>
+<div class="stat-box" style="border:2px solid #22C55E">
+<div class="num" style="color:#22C55E;-webkit-text-fill-color:#22C55E">&#x2714;</div>
+<div class="txt">Browser Password Backup</div>
+</div>
+</div>
+
+<div class="stat-row">
+<div class="stat-box" style="border:2px solid #22C55E">
+<div class="num" style="color:#22C55E;-webkit-text-fill-color:#22C55E">&#x2714;</div>
+<div class="txt">Online Server (SSH)</div>
+</div>
+<div class="stat-box" style="border:2px solid #22C55E">
+<div class="num" style="color:#22C55E;-webkit-text-fill-color:#22C55E">&#x2714;</div>
+<div class="txt">English/Farsi RTL</div>
+</div>
+<div class="stat-box" style="border:2px solid #22C55E">
+<div class="num" style="color:#22C55E;-webkit-text-fill-color:#22C55E">&#x2714;</div>
+<div class="txt">Live Progress + ETA</div>
+</div>
+</div>
+
+<div class="quote" style="margin-top:30px">
+"SmartBackup is not just a backup tool — it's a complete system recovery solution that captures everything you need to restore your digital life."
+<div class="author">— Project Summary</div>
+</div>
+
+<h2>What Makes It Special</h2>
+<div class="feature-grid">
+<div class="feature">
+<div class="ficon" style="background:#FDF2F8;color:#FF6B9D">&#x2B50;</div>
+<div><div class="ftitle">One-Click Complete</div><div class="ftext">Select categories, click start, done</div></div>
+</div>
+<div class="feature">
+<div class="ficon" style="background:#F5F3FF;color:#C084FC">&#x1F4AA;</div>
+<div><div class="ftitle">Comprehensive Drivers</div><div class="ftext">6 methods ensure ALL drivers captured</div></div>
+</div>
+<div class="feature">
+<div class="ficon" style="background:#FFF7ED;color:#FB923C">&#x1F310;</div>
+<div><div class="ftitle">Cloud Ready</div><div class="ftext">SSH/SFTP + Network backup support</div></div>
+</div>
+<div class="feature">
+<div class="ficon" style="background:#F0FDF4;color:#22C55E">&#x1F4AC;</div>
+<div><div class="ftitle">Bilingual</div><div class="ftext">English/Farsi with full RTL support</div></div>
+</div>
+</div>
+
+<div class="footer">
+<div class="flower">&#x273F;</div>
+SmartBackup v1.0.0 — Smart &amp; Automatic Backup Recovery<br>
+Project Roadmap — From Idea to Production<br>
+Developer: Ali Dehshiri Pariz | June 2026
+</div>
+
+</div>
+</body>
+</html>
